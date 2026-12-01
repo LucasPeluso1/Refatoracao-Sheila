@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-from __future__ import unicode_literals
 import argparse
 import sys
 import commonmark
@@ -9,9 +8,6 @@ def main():
     parser = argparse.ArgumentParser(
         description="Process Markdown according to "
         "the CommonMark specification.")
-    if sys.version_info < (3, 0):
-        reload(sys)  # noqa
-        sys.setdefaultencoding('utf-8')
     parser.add_argument(
         'infile',
         nargs="?",

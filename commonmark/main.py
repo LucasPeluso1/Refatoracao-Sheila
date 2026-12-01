@@ -9,8 +9,6 @@
 # renderer = commonmark.HtmlRenderer()
 # print(renderer.render(parser.parse('Hello *world*')))
 
-from __future__ import absolute_import, unicode_literals
-
 from commonmark.blocks import Parser
 from commonmark.dump import dumpAST, dumpJSON
 from commonmark.render.html import HtmlRenderer

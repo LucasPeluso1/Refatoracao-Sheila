@@ -1,23 +1,8 @@
-from __future__ import absolute_import, unicode_literals
-
+import html
 import re
-import sys
+from urllib.parse import quote
 
-try:
-    from urllib.parse import quote
-except ImportError:
-    from urllib import quote
-
-if sys.version_info >= (3, 0):
-    if sys.version_info >= (3, 4):
-        import html
-        HTMLunescape = html.unescape
-    else:
-        from .entitytrans import _unescape
-        HTMLunescape = _unescape
-else:
-    from commonmark import entitytrans
-    HTMLunescape = entitytrans._unescape
+HTMLunescape = html.unescape
 
 ENTITY = '&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});'
 
@@ -66,27 +51,8 @@ def unescape_string(s):
 
 
 def normalize_uri(uri):
-    try:
-        return quote(uri.encode('utf-8'), safe=str(';/@:+?=&()%#*,'))
-    except UnicodeDecodeError:
-        # Python 2 also throws a UnicodeDecodeError, complaining about
-        # the width of the "safe" string. Removing this parameter
-        # solves the issue, but yields overly aggressive quoting, but we
-        # can correct those errors manually.
-        s = quote(uri.encode('utf-8'))
-        s = re.sub(r'%40', '@', s)
-        s = re.sub(r'%3A', ':', s)
-        s = re.sub(r'%2B', '+', s)
-        s = re.sub(r'%3F', '?', s)
-        s = re.sub(r'%3D', '=', s)
-        s = re.sub(r'%26', '&', s)
-        s = re.sub(r'%28', '(', s)
-        s = re.sub(r'%29', ')', s)
-        s = re.sub(r'%25', '%', s)
-        s = re.sub(r'%23', '#', s)
-        s = re.sub(r'%2A', '*', s)
-        s = re.sub(r'%2C', ',', s)
-        return s
+    """Percent-encode a URI, keeping the characters that are safe in it."""
+    return quote(uri.encode('utf-8'), safe=';/@:+?=&()%#*,')
 
 
 UNSAFE_MAP = {

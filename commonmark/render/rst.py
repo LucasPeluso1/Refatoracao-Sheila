@@ -1,5 +1,3 @@
-from __future__ import unicode_literals
-
 
 from commonmark.render.renderer import Renderer
 
@@ -33,7 +31,7 @@ class ReStructuredTextRenderer(Renderer):
         else:
             indent = self.indent_char * self.indent_length
 
-        return super(ReStructuredTextRenderer, self).lit(indent + s)
+        return super().lit(indent + s)
 
     def cr(self):
         self.lit('\n')

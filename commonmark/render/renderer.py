@@ -1,7 +1,5 @@
-from __future__ import unicode_literals
 
-
-class Renderer(object):
+class Renderer:
     def render(self, ast):
         """Walks the AST and calls member methods for each Node type.
 

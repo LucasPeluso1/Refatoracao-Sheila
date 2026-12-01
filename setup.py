@@ -16,13 +16,15 @@ class Test(Command):
         import subprocess
         import sys
         errno = subprocess.call([
-            sys.executable, 'commonmark/tests/run_spec_tests.py'])
+            sys.executable, '-m', 'pytest'])
         raise SystemExit(errno)
 
 
 tests_require = [
-    'flake8==3.9.2',
-    'hypothesis==4.24.4',
+    'docutils',
+    'flake8',
+    'hypothesis',
+    'pytest',
 ]
 
 
@@ -50,20 +52,16 @@ setup(
         ]
     },
     cmdclass={'test': Test},
-    install_requires=[
-        'future>=0.14.0;python_version<"3"',
-    ],
-    tests_require=tests_require,
+    python_requires='>=3.10',
     extras_require={'test': tests_require},
     classifiers=[
         "Programming Language :: Python",
-        "Programming Language :: Python :: 2",
         "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
         "Development Status :: 5 - Production/Stable",
         "Environment :: Other Environment",
         "Environment :: Console",
         "Intended Audience :: Developers",
-        "License :: OSI Approved :: BSD License",
         "Operating System :: OS Independent",
         "Topic :: Documentation",
         "Topic :: Internet :: WWW/HTTP :: Dynamic Content",

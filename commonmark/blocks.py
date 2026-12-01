@@ -1,5 +1,3 @@
-from __future__ import absolute_import, unicode_literals
-
 import re
 from enum import IntEnum
 
@@ -180,7 +178,7 @@ def lists_match(list_data, item_data):
         list_data.get('bullet_char') == item_data.get('bullet_char')
 
 
-class Block(object):
+class Block:
     accepts_lines = None
 
     @staticmethod
@@ -434,7 +432,7 @@ class Paragraph(Block):
         return False
 
 
-class BlockStarts(object):
+class BlockStarts:
     """Block start functions. Each one returns a BlockStart value."""
     METHODS = [
         'block_quote',
@@ -599,7 +597,7 @@ class BlockStarts(object):
         return BlockStart.NO_MATCH
 
 
-class Parser(object):
+class Parser:
     def __init__(self, options=None):
         if options is None:
             options = {}

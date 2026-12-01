@@ -1,5 +1,3 @@
-from __future__ import unicode_literals
-
 import re
 
 
@@ -13,7 +11,7 @@ def is_container(node):
     return (re.search(reContainer, node.t) is not None)
 
 
-class NodeWalker(object):
+class NodeWalker:
 
     def __init__(self, root):
         self.current = root
@@ -68,7 +66,7 @@ class NodeWalker(object):
         self.entering = (entering is True)
 
 
-class Node(object):
+class Node:
     def __init__(self, node_type, sourcepos):
         self.t = node_type
         self.parent = None

@@ -1,22 +1,8 @@
-from __future__ import absolute_import, unicode_literals, division
-
 import re
-import sys
 from commonmark import common
-from commonmark.common import normalize_uri, unescape_string
+from commonmark.common import HTMLunescape, normalize_uri, unescape_string
 from commonmark.node import Node
 from commonmark.normalize_reference import normalize_reference
-
-if sys.version_info >= (3, 0):
-    if sys.version_info >= (3, 4):
-        import html
-        HTMLunescape = html.unescape
-    else:
-        from .entitytrans import _unescape
-        HTMLunescape = _unescape
-else:
-    from commonmark import entitytrans
-    HTMLunescape = entitytrans._unescape
 
 # Some regexps used in inline parser:
 
@@ -110,7 +96,7 @@ def smart_dashes(chars):
     return ('\u2014' * em_count) + ('\u2013' * en_count)
 
 
-class InlineParser(object):
+class InlineParser:
     """INLINE PARSER
 
     These are methods of an InlineParser class, defined below.
