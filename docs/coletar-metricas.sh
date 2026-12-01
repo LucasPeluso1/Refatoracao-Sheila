@@ -54,5 +54,12 @@ coverage run -a --branch --source=commonmark --omit='commonmark/tests/*' -m comm
 coverage run -a --branch --source=commonmark --omit='commonmark/tests/*' -m commonmark.tests.rst_tests  > /dev/null 2>&1
 coverage report -m > "$OUT/coverage-todas-suites.txt"
 coverage erase
+# Suíte completa do pytest (spec, golden master, CLI e unitários), se existir
+if [ -d tests ]; then
+  coverage run --branch --source=commonmark --omit='commonmark/tests/*' \
+    -m pytest -q > "$OUT/pytest.txt" 2>&1
+  coverage report -m > "$OUT/coverage-pytest.txt"
+  coverage erase
+fi
 
 echo "Métricas gravadas em $OUT"

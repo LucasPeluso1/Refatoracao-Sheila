@@ -1,179 +1,191 @@
-3,1,19,2,3,"__init__@24-26@commonmark/render/rst.py","commonmark/render/rst.py","__init__","__init__( self , indent_char = ' ' )",24,26
-8,3,50,2,9,"lit@28-36@commonmark/render/rst.py","commonmark/render/rst.py","lit","lit( self , s )",28,36
-2,1,11,1,2,"cr@38-39@commonmark/render/rst.py","commonmark/render/rst.py","cr","cr( self )",38,39
-6,2,46,3,8,"indent_lines@41-48@commonmark/render/rst.py","commonmark/render/rst.py","indent_lines","indent_lines( self , literal , indent_length = 4 )",41,48
-2,1,10,3,2,"document@52-53@commonmark/render/rst.py","commonmark/render/rst.py","document","document( self , node , entering )",52,53
-2,1,14,3,2,"softbreak@55-56@commonmark/render/rst.py","commonmark/render/rst.py","softbreak","softbreak( self , node , entering )",55,56
-3,1,19,3,3,"linebreak@58-60@commonmark/render/rst.py","commonmark/render/rst.py","linebreak","linebreak( self , node , entering )",58,60
-2,1,17,3,2,"text@62-63@commonmark/render/rst.py","commonmark/render/rst.py","text","text( self , node , entering )",62,63
-2,1,15,3,2,"emph@65-66@commonmark/render/rst.py","commonmark/render/rst.py","emph","emph( self , node , entering )",65,66
-2,1,15,3,2,"strong@68-69@commonmark/render/rst.py","commonmark/render/rst.py","strong","strong( self , node , entering )",68,69
-5,2,26,3,5,"paragraph@71-75@commonmark/render/rst.py","commonmark/render/rst.py","paragraph","paragraph( self , node , entering )",71,75
-5,2,30,3,5,"link@77-81@commonmark/render/rst.py","commonmark/render/rst.py","link","link( self , node , entering )",77,81
-9,2,48,3,10,"image@83-92@commonmark/render/rst.py","commonmark/render/rst.py","image","image( self , node , entering )",83,92
-4,1,29,3,4,"code@94-97@commonmark/render/rst.py","commonmark/render/rst.py","code","code( self , node , entering )",94,97
-14,5,102,3,17,"code_block@99-115@commonmark/render/rst.py","commonmark/render/rst.py","code_block","code_block( self , node , entering )",99,115
-3,2,17,3,3,"list@117-119@commonmark/render/rst.py","commonmark/render/rst.py","list","list( self , node , entering )",117,119
-8,3,55,3,9,"item@121-129@commonmark/render/rst.py","commonmark/render/rst.py","item","item( self , node , entering )",121,129
-5,2,24,3,5,"block_quote@131-135@commonmark/render/rst.py","commonmark/render/rst.py","block_quote","block_quote( self , node , entering )",131,135
-21,3,87,3,25,"heading@137-161@commonmark/render/rst.py","commonmark/render/rst.py","heading","heading( self , node , entering )",137,161
-11,3,82,2,18,"render@5-22@commonmark/render/renderer.py","commonmark/render/renderer.py","render","render( self , ast )",5,22
-3,1,18,2,7,"lit@24-30@commonmark/render/renderer.py","commonmark/render/renderer.py","lit","lit( self , s )",24,30
-3,2,18,1,3,"cr@32-34@commonmark/render/renderer.py","commonmark/render/renderer.py","cr","cr( self )",32,34
-2,1,14,2,8,"out@36-43@commonmark/render/renderer.py","commonmark/render/renderer.py","out","out( self , s )",36,43
-3,2,27,1,3,"potentially_unsafe@16-18@commonmark/render/html.py","commonmark/render/html.py","potentially_unsafe","potentially_unsafe( url )",16,18
-6,3,48,2,11,"__init__@22-32@commonmark/render/html.py","commonmark/render/html.py","__init__","__init__( self , options = None )",22,32
-2,1,12,2,2,"escape@34-35@commonmark/render/html.py","commonmark/render/html.py","escape","escape( self , text )",34,35
-11,6,83,4,15,"tag@37-51@commonmark/render/html.py","commonmark/render/html.py","tag","tag( self , name , attrs = None , selfclosing = None )",37,51
-2,1,19,3,2,"text@55-56@commonmark/render/html.py","commonmark/render/html.py","text","text( self , node , entering = None )",55,56
-2,1,24,3,2,"softbreak@58-59@commonmark/render/html.py","commonmark/render/html.py","softbreak","softbreak( self , node = None , entering = None )",58,59
-3,1,29,3,3,"linebreak@61-63@commonmark/render/html.py","commonmark/render/html.py","linebreak","linebreak( self , node = None , entering = None )",61,63
-11,5,95,3,13,"link@65-77@commonmark/render/html.py","commonmark/render/html.py","link","link( self , node , entering )",65,77
-17,7,107,3,17,"image@79-95@commonmark/render/html.py","commonmark/render/html.py","image","image( self , node , entering )",79,95
-2,2,19,3,2,"emph@97-98@commonmark/render/html.py","commonmark/render/html.py","emph","emph( self , node , entering )",97,98
-2,2,19,3,2,"strong@100-101@commonmark/render/html.py","commonmark/render/html.py","strong","strong( self , node , entering )",100,101
-12,5,74,3,13,"paragraph@103-115@commonmark/render/html.py","commonmark/render/html.py","paragraph","paragraph( self , node , entering )",103,115
-9,2,58,3,9,"heading@117-125@commonmark/render/html.py","commonmark/render/html.py","heading","heading( self , node , entering )",117,125
-4,1,29,3,4,"code@127-130@commonmark/render/html.py","commonmark/render/html.py","code","code( self , node , entering )",127,130
-13,4,115,3,14,"code_block@132-145@commonmark/render/html.py","commonmark/render/html.py","code_block","code_block( self , node , entering )",132,145
-5,1,37,3,5,"thematic_break@147-151@commonmark/render/html.py","commonmark/render/html.py","thematic_break","thematic_break( self , node , entering )",147,151
-10,2,56,3,10,"block_quote@153-162@commonmark/render/html.py","commonmark/render/html.py","block_quote","block_quote( self , node , entering )",153,162
-14,5,103,3,15,"list@164-178@commonmark/render/html.py","commonmark/render/html.py","list","list( self , node , entering )",164,178
-7,2,41,3,7,"item@180-186@commonmark/render/html.py","commonmark/render/html.py","item","item( self , node , entering )",180,186
-5,2,35,3,5,"html_inline@188-192@commonmark/render/html.py","commonmark/render/html.py","html_inline","html_inline( self , node , entering )",188,192
-7,2,45,3,7,"html_block@194-200@commonmark/render/html.py","commonmark/render/html.py","html_block","html_block( self , node , entering )",194,200
-5,5,42,3,5,"custom_inline@202-206@commonmark/render/html.py","commonmark/render/html.py","custom_inline","custom_inline( self , node , entering )",202,206
-7,5,52,3,7,"custom_block@208-214@commonmark/render/html.py","commonmark/render/html.py","custom_block","custom_block( self , node , entering )",208,214
-2,1,18,2,2,"out@218-219@commonmark/render/html.py","commonmark/render/html.py","out","out( self , s )",218,219
-9,3,89,2,10,"attrs@221-230@commonmark/render/html.py","commonmark/render/html.py","attrs","attrs( self , node )",221,230
-5,2,25,1,5,"unescape_char@50-54@commonmark/common.py","commonmark/common.py","unescape_char","unescape_char( s )",50,54
-8,2,41,1,9,"unescape_string@57-65@commonmark/common.py","commonmark/common.py","unescape_string","unescape_string( s )",57,65
-18,2,196,1,22,"normalize_uri@68-89@commonmark/common.py","commonmark/common.py","normalize_uri","normalize_uri( uri )",68,89
-2,1,14,1,2,"replace_unsafe_char@100-101@commonmark/common.py","commonmark/common.py","replace_unsafe_char","replace_unsafe_char( s )",100,101
-10,3,47,1,10,"escape_xml@104-113@commonmark/common.py","commonmark/common.py","escape_xml","escape_xml( s )",104,113
-39,6,237,0,42,"main@8-49@commonmark/cmark.py","commonmark/cmark.py","main","main( )",8,49
-28,12,183,2,40,"prepare@8-47@commonmark/dump.py","commonmark/dump.py","prepare","prepare( obj , topnode = False )",8,47
-3,1,27,1,4,"dumpJSON@50-53@commonmark/dump.py","commonmark/dump.py","dumpJSON","dumpJSON( obj )",50,53
-52,26,479,3,53,"dumpAST@56-108@commonmark/dump.py","commonmark/dump.py","dumpAST","dumpAST( obj , ind = 0 , topnode = False )",56,108
-15,6,96,2,22,"commonmark@20-41@commonmark/main.py","commonmark/main.py","commonmark","commonmark( text , format = 'html' )",20,41
-6,2,45,1,6,"chr@24-29@commonmark/normalize_reference.py","commonmark/normalize_reference.py","chr","chr( cdp )",24,29
-28,11,218,1,29,"_parse_table@32-60@commonmark/normalize_reference.py","commonmark/normalize_reference.py","_parse_table","_parse_table( tbl )",32,60
-9,4,37,1,13,"_check_native@94-106@commonmark/normalize_reference.py","commonmark/normalize_reference.py","_check_native","_check_native( tbl )",94,106
-2,1,29,1,6,"normalize_reference@112-117@commonmark/normalize_reference.py","commonmark/normalize_reference.py","normalize_reference","normalize_reference( string )",112,117
-2,1,30,1,6,"normalize_reference@119-124@commonmark/normalize_reference.py","commonmark/normalize_reference.py","normalize_reference","normalize_reference( string )",119,124
-24,12,215,0,24,"_get_smp_regex@126-149@commonmark/normalize_reference.py","commonmark/normalize_reference.py","_get_smp_regex","_get_smp_regex( )",126,149
-6,2,57,1,6,"_subst_handler@151-156@commonmark/normalize_reference.py","commonmark/normalize_reference.py","_subst_handler","_subst_handler( matchobj )",151,156
-2,1,30,1,6,"normalize_reference@160-165@commonmark/normalize_reference.py","commonmark/normalize_reference.py","normalize_reference","normalize_reference( string )",160,165
-25,11,176,1,28,"_replace_charref@2308-2335@commonmark/entitytrans.py","commonmark/entitytrans.py","_replace_charref","_replace_charref( s )",2308,2335
-4,2,23,1,11,"_unescape@2343-2353@commonmark/entitytrans.py","commonmark/entitytrans.py","_unescape","_unescape( s )",2343,2353
-4,1,20,1,4,"text@86-89@commonmark/inlines.py","commonmark/inlines.py","text","text( s )",86,89
-14,4,101,1,19,"smart_dashes@92-110@commonmark/inlines.py","commonmark/inlines.py","smart_dashes","smart_dashes( chars )",92,110
-21,2,126,2,23,"__init__@121-143@commonmark/inlines.py","commonmark/inlines.py","__init__","__init__( self , options = None )",121,143
-7,2,50,2,11,"match@145-155@commonmark/inlines.py","commonmark/inlines.py","match","match( self , regexString )",145,155
-5,2,31,1,7,"peek@157-163@commonmark/inlines.py","commonmark/inlines.py","peek","peek( self )",157,163
-3,1,14,1,5,"spnl@165-169@commonmark/inlines.py","commonmark/inlines.py","spnl","spnl( self )",165,169
-21,6,151,2,24,"parseBackticks@175-198@commonmark/inlines.py","commonmark/inlines.py","parseBackticks","parseBackticks( self , block )",175,198
-17,5,101,2,26,"parseBackslash@200-225@commonmark/inlines.py","commonmark/inlines.py","parseBackslash","parseBackslash( self , block )",200,225
-21,3,130,2,26,"parseAutolink@227-252@commonmark/inlines.py","commonmark/inlines.py","parseAutolink","parseAutolink( self , block )",227,252
-9,2,48,2,10,"parseHtmlTag@254-263@commonmark/inlines.py","commonmark/inlines.py","parseHtmlTag","parseHtmlTag( self , block )",254,263
-48,23,243,2,62,"scanDelims@265-326@commonmark/inlines.py","commonmark/inlines.py","scanDelims","scanDelims( self , c )",265,326
-28,5,160,3,32,"handleDelim@328-359@commonmark/inlines.py","commonmark/inlines.py","handleDelim","handleDelim( self , cc , block )",328,359
-7,3,68,2,8,"removeDelimiter@361-368@commonmark/inlines.py","commonmark/inlines.py","removeDelimiter","removeDelimiter( self , delim )",361,368
-4,2,29,2,4,"removeDelimitersBetween@371-374@commonmark/inlines.py","commonmark/inlines.py","removeDelimitersBetween","removeDelimitersBetween( bottom , top )",371,374
-84,33,539,2,118,"processEmphasis@376-493@commonmark/inlines.py","commonmark/inlines.py","processEmphasis","processEmphasis( self , stack_bottom )",376,493
-6,2,34,1,11,"parseLinkTitle@495-505@commonmark/inlines.py","commonmark/inlines.py","parseLinkTitle","parseLinkTitle( self )",495,505
-35,14,204,1,41,"parseLinkDestination@507-547@commonmark/inlines.py","commonmark/inlines.py","parseLinkDestination","parseLinkDestination( self )",507,547
-6,3,35,1,12,"parseLinkLabel@549-560@commonmark/inlines.py","commonmark/inlines.py","parseLinkLabel","parseLinkLabel( self )",549,560
-7,1,42,2,14,"parseOpenBracket@562-575@commonmark/inlines.py","commonmark/inlines.py","parseOpenBracket","parseOpenBracket( self , block )",562,575
-11,2,69,2,20,"parseBang@577-596@commonmark/inlines.py","commonmark/inlines.py","parseBang","parseBang( self , block )",577,596
-68,22,432,2,109,"parseCloseBracket@598-706@commonmark/inlines.py","commonmark/inlines.py","parseCloseBracket","parseCloseBracket( self , block )",598,706
-11,2,61,4,12,"addBracket@708-719@commonmark/inlines.py","commonmark/inlines.py","addBracket","addBracket( self , node , index , image )",708,719
-2,1,17,1,2,"removeBracket@721-722@commonmark/inlines.py","commonmark/inlines.py","removeBracket","removeBracket( self )",721,722
-7,2,37,2,8,"parseEntity@724-731@commonmark/inlines.py","commonmark/inlines.py","parseEntity","parseEntity( self , block )",724,731
-12,3,89,2,16,"parseString@733-748@commonmark/inlines.py","commonmark/inlines.py","parseString","parseString( self , block )",733,748
-15,6,121,2,22,"parseNewline@750-771@commonmark/inlines.py","commonmark/inlines.py","parseNewline","parseNewline( self , block )",750,771
-48,12,245,3,69,"parseReference@773-841@commonmark/inlines.py","commonmark/inlines.py","parseReference","parseReference( self , s , refmap )",773,841
-2,1,21,2,3,"parseEmphasisDelim@843-845@commonmark/inlines.py","commonmark/inlines.py","parseEmphasisDelim","parseEmphasisDelim( self , block )",843,845
-4,2,34,2,5,"parseSmartQuote@847-851@commonmark/inlines.py","commonmark/inlines.py","parseSmartQuote","parseSmartQuote( self , block )",847,851
-2,2,22,2,3,"parseAutolinkOrHtmlTag@853-855@commonmark/inlines.py","commonmark/inlines.py","parseAutolinkOrHtmlTag","parseAutolinkOrHtmlTag( self , block )",853,855
-9,3,59,2,16,"parseInline@857-872@commonmark/inlines.py","commonmark/inlines.py","parseInline","parseInline( self , block )",857,872
-8,2,51,2,12,"parseInlines@874-885@commonmark/inlines.py","commonmark/inlines.py","parseInlines","parseInlines( self , block )",874,885
-2,1,21,1,2,"is_container@12-13@commonmark/node.py","commonmark/node.py","is_container","is_container( node )",12,13
-4,1,22,2,4,"__init__@18-21@commonmark/node.py","commonmark/node.py","__init__","__init__( self , root )",18,21
-21,7,106,1,26,"__next__@23-48@commonmark/node.py","commonmark/node.py","__next__","__next__( self )",23,48
-2,1,7,1,2,"__iter__@52-53@commonmark/node.py","commonmark/node.py","__iter__","__iter__( self )",52,53
-9,2,32,1,10,"nxt@55-64@commonmark/node.py","commonmark/node.py","nxt","nxt( self )",55,64
-3,1,23,3,3,"resume_at@66-68@commonmark/node.py","commonmark/node.py","resume_at","resume_at( self , node , entering )",66,68
-24,1,125,3,24,"__init__@72-95@commonmark/node.py","commonmark/node.py","__init__","__init__( self , node_type , sourcepos )",72,95
-2,1,18,1,2,"__repr__@97-98@commonmark/node.py","commonmark/node.py","__repr__","__repr__( self )",97,98
-3,1,15,1,3,"pretty@100-102@commonmark/node.py","commonmark/node.py","pretty","pretty( self )",100,102
-11,5,58,1,11,"normalize@104-114@commonmark/node.py","commonmark/node.py","normalize","normalize( self )",104,114
-2,1,10,1,2,"is_container@116-117@commonmark/node.py","commonmark/node.py","is_container","is_container( self )",116,117
-10,2,53,2,10,"append_child@119-128@commonmark/node.py","commonmark/node.py","append_child","append_child( self , child )",119,128
-10,2,53,2,10,"prepend_child@130-139@commonmark/node.py","commonmark/node.py","prepend_child","prepend_child( self , child )",130,139
-12,5,76,1,14,"unlink@141-154@commonmark/node.py","commonmark/node.py","unlink","unlink( self )",141,154
-10,3,61,2,10,"insert_after@156-165@commonmark/node.py","commonmark/node.py","insert_after","insert_after( self , sibling )",156,165
-10,3,61,2,10,"insert_before@167-176@commonmark/node.py","commonmark/node.py","insert_before","insert_before( self , sibling )",167,176
-2,1,10,1,2,"walker@178-179@commonmark/node.py","commonmark/node.py","walker","walker( self )",178,179
-2,1,17,1,3,"is_blank@70-72@commonmark/blocks.py","commonmark/blocks.py","is_blank","is_blank( s )",70,72
-2,1,13,1,2,"is_space_or_tab@75-76@commonmark/blocks.py","commonmark/blocks.py","is_space_or_tab","is_space_or_tab( s )",75,76
-5,2,24,2,5,"peek@79-83@commonmark/blocks.py","commonmark/blocks.py","peek","peek( ln , pos )",79,83
-12,5,53,1,15,"ends_with_blank_line@86-100@commonmark/blocks.py","commonmark/blocks.py","ends_with_blank_line","ends_with_blank_line( block )",86,100
-58,18,411,2,67,"parse_list_marker@103-169@commonmark/blocks.py","commonmark/blocks.py","parse_list_marker","parse_list_marker( parser , container )",103,169
-4,3,52,2,9,"lists_match@172-180@commonmark/blocks.py","commonmark/blocks.py","lists_match","lists_match( list_data , item_data )",172,180
-2,1,12,2,2,"continue_@187-188@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",187,188
-2,1,12,2,2,"finalize@191-192@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",191,192
-2,1,6,1,2,"can_contain@195-196@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",195,196
-2,1,15,2,2,"continue_@203-204@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",203,204
-2,1,12,2,2,"finalize@207-208@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",207,208
-2,1,9,1,2,"can_contain@211-212@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",211,212
-2,1,15,2,2,"continue_@219-220@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",219,220
-14,8,82,2,17,"finalize@223-239@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",223,239
-2,1,9,1,2,"can_contain@242-243@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",242,243
-10,4,77,2,10,"continue_@250-259@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",250,259
-2,1,12,2,2,"finalize@262-263@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",262,263
-2,1,9,1,2,"can_contain@266-267@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",266,267
-14,4,85,2,15,"continue_@274-288@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",274,288
-2,1,12,2,2,"finalize@291-292@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",291,292
-2,1,9,1,2,"can_contain@295-296@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",295,296
-2,1,15,2,3,"continue_@303-305@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",303,305
-2,1,12,2,2,"finalize@308-309@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",308,309
-2,1,7,1,2,"can_contain@312-313@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",312,313
-2,1,15,2,3,"continue_@320-322@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",320,322
-2,1,12,2,2,"finalize@325-326@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",325,326
-2,1,7,1,2,"can_contain@329-330@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",329,330
-24,11,171,2,27,"continue_@337-363@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",337,363
-11,2,87,2,14,"finalize@366-379@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",366,379
-2,1,7,1,2,"can_contain@382-383@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",382,383
-6,4,40,2,6,"continue_@390-395@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",390,395
-3,1,33,2,4,"finalize@398-401@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",398,401
-2,1,7,1,2,"can_contain@404-405@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",404,405
-4,2,24,2,4,"continue_@412-415@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",412,415
-11,5,76,2,13,"finalize@418-430@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",418,430
-2,1,7,1,2,"can_contain@433-434@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",433,434
-11,4,88,2,13,"block_quote@451-463@commonmark/blocks.py","commonmark/blocks.py","block_quote","block_quote( parser , container = None )",451,463
-19,3,147,2,22,"atx_heading@466-487@commonmark/blocks.py","commonmark/blocks.py","atx_heading","atx_heading( parser , container = None )",466,487
-18,3,113,2,19,"fenced_code_block@490-508@commonmark/blocks.py","commonmark/blocks.py","fenced_code_block","fenced_code_block( parser , container = None )",490,508
-12,7,106,2,15,"html_block@511-525@commonmark/blocks.py","commonmark/blocks.py","html_block","html_block( parser , container = None )",511,525
-26,8,178,2,28,"setext_heading@528-555@commonmark/blocks.py","commonmark/blocks.py","setext_heading","setext_heading( parser , container = None )",528,555
-9,3,72,2,9,"thematic_break@558-566@commonmark/blocks.py","commonmark/blocks.py","thematic_break","thematic_break( parser , container = None )",558,566
-13,6,101,2,18,"list_item@569-586@commonmark/blocks.py","commonmark/blocks.py","list_item","list_item( parser , container = None )",569,586
-9,4,60,2,11,"indented_code_block@589-599@commonmark/blocks.py","commonmark/blocks.py","indented_code_block","indented_code_block( parser , container = None )",589,599
-23,2,147,2,23,"__init__@603-625@commonmark/blocks.py","commonmark/blocks.py","__init__","__init__( self , options = None )",603,625
-6,2,57,1,10,"add_line@627-636@commonmark/blocks.py","commonmark/blocks.py","add_line","add_line( self )",627,636
-9,2,89,3,13,"add_child@638-650@commonmark/blocks.py","commonmark/blocks.py","add_child","add_child( self , tag , offset )",638,650
-7,3,52,1,8,"close_unmatched_blocks@652-659@commonmark/blocks.py","commonmark/blocks.py","close_unmatched_blocks","close_unmatched_blocks( self )",652,659
-26,8,133,1,29,"find_next_nonspace@661-689@commonmark/blocks.py","commonmark/blocks.py","find_next_nonspace","find_next_nonspace( self )",661,689
-4,1,24,1,4,"advance_next_nonspace@691-694@commonmark/blocks.py","commonmark/blocks.py","advance_next_nonspace","advance_next_nonspace( self )",691,694
-29,8,149,3,30,"advance_offset@696-725@commonmark/blocks.py","commonmark/blocks.py","advance_offset","advance_offset( self , count , columns )",696,725
-7,2,51,2,12,"incorporate_line@727-738@commonmark/blocks.py","commonmark/blocks.py","incorporate_line","incorporate_line( self , ln )",727,738
-8,1,52,2,10,"_start_line@740-749@commonmark/blocks.py","commonmark/blocks.py","_start_line","_start_line( self , ln )",740,749
-17,6,101,1,23,"_match_open_containers@751-773@commonmark/blocks.py","commonmark/blocks.py","_match_open_containers","_match_open_containers( self )",751,773
-16,6,103,2,24,"_open_new_blocks@775-798@commonmark/blocks.py","commonmark/blocks.py","_open_new_blocks","_open_new_blocks( self , container )",775,798
-7,3,48,2,8,"_try_block_starts@800-807@commonmark/blocks.py","commonmark/blocks.py","_try_block_starts","_try_block_starts( self , container )",800,807
-22,12,157,2,30,"_add_line_to_container@809-838@commonmark/blocks.py","commonmark/blocks.py","_add_line_to_container","_add_line_to_container( self , container )",809,838
-7,6,54,2,13,"_ignores_blank_line@840-852@commonmark/blocks.py","commonmark/blocks.py","_ignores_blank_line","_ignores_blank_line( self , container )",840,852
-5,3,49,2,6,"_closes_html_block@854-859@commonmark/blocks.py","commonmark/blocks.py","_closes_html_block","_closes_html_block( self , container )",854,859
-6,1,54,3,13,"finalize@861-873@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( self , block , line_number )",861,873
-11,5,89,2,15,"process_inlines@875-889@commonmark/blocks.py","commonmark/blocks.py","process_inlines","process_inlines( self , block )",875,889
-20,5,156,2,22,"parse@891-912@commonmark/blocks.py","commonmark/blocks.py","parse","parse( self , my_input )",891,912
+4,1,24,2,4,"__init__@22-25@commonmark/render/rst.py","commonmark/render/rst.py","__init__","__init__( self , indent_char = ' ' )",22,25
+8,3,47,2,9,"lit@27-35@commonmark/render/rst.py","commonmark/render/rst.py","lit","lit( self , s )",27,35
+2,1,11,1,2,"cr@37-38@commonmark/render/rst.py","commonmark/render/rst.py","cr","cr( self )",37,38
+6,2,46,3,8,"indent_lines@40-47@commonmark/render/rst.py","commonmark/render/rst.py","indent_lines","indent_lines( self , literal , indent_length = 4 )",40,47
+2,1,10,3,2,"document@51-52@commonmark/render/rst.py","commonmark/render/rst.py","document","document( self , node , entering )",51,52
+2,1,14,3,2,"softbreak@54-55@commonmark/render/rst.py","commonmark/render/rst.py","softbreak","softbreak( self , node , entering )",54,55
+3,1,19,3,3,"linebreak@57-59@commonmark/render/rst.py","commonmark/render/rst.py","linebreak","linebreak( self , node , entering )",57,59
+2,1,17,3,2,"text@61-62@commonmark/render/rst.py","commonmark/render/rst.py","text","text( self , node , entering )",61,62
+2,1,15,3,2,"emph@64-65@commonmark/render/rst.py","commonmark/render/rst.py","emph","emph( self , node , entering )",64,65
+2,1,15,3,2,"strong@67-68@commonmark/render/rst.py","commonmark/render/rst.py","strong","strong( self , node , entering )",67,68
+5,2,26,3,5,"paragraph@70-74@commonmark/render/rst.py","commonmark/render/rst.py","paragraph","paragraph( self , node , entering )",70,74
+5,2,30,3,5,"link@76-80@commonmark/render/rst.py","commonmark/render/rst.py","link","link( self , node , entering )",76,80
+9,2,48,3,10,"image@82-91@commonmark/render/rst.py","commonmark/render/rst.py","image","image( self , node , entering )",82,91
+4,1,29,3,4,"code@93-96@commonmark/render/rst.py","commonmark/render/rst.py","code","code( self , node , entering )",93,96
+14,5,102,3,17,"code_block@98-114@commonmark/render/rst.py","commonmark/render/rst.py","code_block","code_block( self , node , entering )",98,114
+5,1,30,3,6,"thematic_break@116-121@commonmark/render/rst.py","commonmark/render/rst.py","thematic_break","thematic_break( self , node , entering )",116,121
+7,1,48,3,7,"html_block@123-129@commonmark/render/rst.py","commonmark/render/rst.py","html_block","html_block( self , node , entering )",123,129
+2,1,17,3,3,"html_inline@131-133@commonmark/render/rst.py","commonmark/render/rst.py","html_inline","html_inline( self , node , entering )",131,133
+3,2,17,3,3,"list@135-137@commonmark/render/rst.py","commonmark/render/rst.py","list","list( self , node , entering )",135,137
+8,3,55,3,9,"item@139-147@commonmark/render/rst.py","commonmark/render/rst.py","item","item( self , node , entering )",139,147
+5,2,24,3,5,"block_quote@149-153@commonmark/render/rst.py","commonmark/render/rst.py","block_quote","block_quote( self , node , entering )",149,153
+23,5,122,3,28,"heading@155-182@commonmark/render/rst.py","commonmark/render/rst.py","heading","heading( self , node , entering )",155,182
+11,3,82,2,18,"render@3-20@commonmark/render/renderer.py","commonmark/render/renderer.py","render","render( self , ast )",3,20
+3,1,18,2,7,"lit@22-28@commonmark/render/renderer.py","commonmark/render/renderer.py","lit","lit( self , s )",22,28
+3,2,18,1,3,"cr@30-32@commonmark/render/renderer.py","commonmark/render/renderer.py","cr","cr( self )",30,32
+2,1,14,2,8,"out@34-41@commonmark/render/renderer.py","commonmark/render/renderer.py","out","out( self , s )",34,41
+3,2,29,1,4,"potentially_unsafe@14-17@commonmark/render/html.py","commonmark/render/html.py","potentially_unsafe","potentially_unsafe( url )",14,17
+6,3,48,2,11,"__init__@21-31@commonmark/render/html.py","commonmark/render/html.py","__init__","__init__( self , options = None )",21,31
+2,1,12,2,2,"escape@33-34@commonmark/render/html.py","commonmark/render/html.py","escape","escape( self , text )",33,34
+11,6,83,4,15,"tag@36-50@commonmark/render/html.py","commonmark/render/html.py","tag","tag( self , name , attrs = None , selfclosing = None )",36,50
+2,1,19,3,2,"text@54-55@commonmark/render/html.py","commonmark/render/html.py","text","text( self , node , entering = None )",54,55
+2,1,24,3,2,"softbreak@57-58@commonmark/render/html.py","commonmark/render/html.py","softbreak","softbreak( self , node = None , entering = None )",57,58
+3,1,29,3,3,"linebreak@60-62@commonmark/render/html.py","commonmark/render/html.py","linebreak","linebreak( self , node = None , entering = None )",60,62
+11,5,95,3,13,"link@64-76@commonmark/render/html.py","commonmark/render/html.py","link","link( self , node , entering )",64,76
+17,7,107,3,17,"image@78-94@commonmark/render/html.py","commonmark/render/html.py","image","image( self , node , entering )",78,94
+2,2,19,3,2,"emph@96-97@commonmark/render/html.py","commonmark/render/html.py","emph","emph( self , node , entering )",96,97
+2,2,19,3,2,"strong@99-100@commonmark/render/html.py","commonmark/render/html.py","strong","strong( self , node , entering )",99,100
+12,5,74,3,13,"paragraph@102-114@commonmark/render/html.py","commonmark/render/html.py","paragraph","paragraph( self , node , entering )",102,114
+9,2,58,3,9,"heading@116-124@commonmark/render/html.py","commonmark/render/html.py","heading","heading( self , node , entering )",116,124
+4,1,29,3,4,"code@126-129@commonmark/render/html.py","commonmark/render/html.py","code","code( self , node , entering )",126,129
+13,4,115,3,14,"code_block@131-144@commonmark/render/html.py","commonmark/render/html.py","code_block","code_block( self , node , entering )",131,144
+5,1,37,3,5,"thematic_break@146-150@commonmark/render/html.py","commonmark/render/html.py","thematic_break","thematic_break( self , node , entering )",146,150
+10,2,56,3,10,"block_quote@152-161@commonmark/render/html.py","commonmark/render/html.py","block_quote","block_quote( self , node , entering )",152,161
+14,5,103,3,15,"list@163-177@commonmark/render/html.py","commonmark/render/html.py","list","list( self , node , entering )",163,177
+7,2,41,3,7,"item@179-185@commonmark/render/html.py","commonmark/render/html.py","item","item( self , node , entering )",179,185
+5,2,35,3,5,"html_inline@187-191@commonmark/render/html.py","commonmark/render/html.py","html_inline","html_inline( self , node , entering )",187,191
+7,2,45,3,7,"html_block@193-199@commonmark/render/html.py","commonmark/render/html.py","html_block","html_block( self , node , entering )",193,199
+5,5,42,3,5,"custom_inline@201-205@commonmark/render/html.py","commonmark/render/html.py","custom_inline","custom_inline( self , node , entering )",201,205
+7,5,52,3,7,"custom_block@207-213@commonmark/render/html.py","commonmark/render/html.py","custom_block","custom_block( self , node , entering )",207,213
+2,1,18,2,2,"out@217-218@commonmark/render/html.py","commonmark/render/html.py","out","out( self , s )",217,218
+9,3,89,2,10,"attrs@220-229@commonmark/render/html.py","commonmark/render/html.py","attrs","attrs( self , node )",220,229
+5,2,25,1,5,"unescape_char@35-39@commonmark/common.py","commonmark/common.py","unescape_char","unescape_char( s )",35,39
+8,2,41,1,9,"unescape_string@42-50@commonmark/common.py","commonmark/common.py","unescape_string","unescape_string( s )",42,50
+2,1,20,1,3,"normalize_uri@53-55@commonmark/common.py","commonmark/common.py","normalize_uri","normalize_uri( uri )",53,55
+2,1,14,1,2,"replace_unsafe_char@66-67@commonmark/common.py","commonmark/common.py","replace_unsafe_char","replace_unsafe_char( s )",66,67
+10,3,47,1,10,"escape_xml@70-79@commonmark/common.py","commonmark/common.py","escape_xml","escape_xml( s )",70,79
+26,3,158,0,27,"main@7-33@commonmark/cmark.py","commonmark/cmark.py","main","main( )",7,33
+2,1,17,2,8,"prepare@10-17@commonmark/dump.py","commonmark/dump.py","prepare","prepare( obj , topnode = False )",10,17
+13,5,79,1,13,"_node_to_dict@20-32@commonmark/dump.py","commonmark/dump.py","_node_to_dict","_node_to_dict( node )",20,32
+2,1,24,1,3,"dumpJSON@35-37@commonmark/dump.py","commonmark/dump.py","dumpJSON","dumpJSON( obj )",35,37
+2,1,24,2,3,"format_ast@55-57@commonmark/dump.py","commonmark/dump.py","format_ast","format_ast( node , ind = 0 )",55,57
+21,9,170,2,21,"_ast_lines@60-80@commonmark/dump.py","commonmark/dump.py","_ast_lines","_ast_lines( node , ind )",60,80
+2,1,27,3,3,"dumpAST@83-85@commonmark/dump.py","commonmark/dump.py","dumpAST","dumpAST( obj , ind = 0 , topnode = False )",83,85
+6,2,38,2,14,"commonmark@26-39@commonmark/main.py","commonmark/main.py","commonmark","commonmark( text , format = 'html' )",26,39
+2,1,29,1,6,"normalize_reference@9-14@commonmark/normalize_reference.py","commonmark/normalize_reference.py","normalize_reference","normalize_reference( string )",9,14
+4,1,20,1,4,"text@73-76@commonmark/inlines.py","commonmark/inlines.py","text","text( s )",73,76
+14,4,101,1,19,"smart_dashes@79-97@commonmark/inlines.py","commonmark/inlines.py","smart_dashes","smart_dashes( chars )",79,97
+2,2,22,1,3,"is_whitespace_char@107-109@commonmark/inlines.py","commonmark/inlines.py","is_whitespace_char","is_whitespace_char( c )",107,109
+2,1,17,1,2,"is_punctuation_char@112-113@commonmark/inlines.py","commonmark/inlines.py","is_punctuation_char","is_punctuation_char( c )",112,113
+10,7,64,2,16,"flanking@116-131@commonmark/inlines.py","commonmark/inlines.py","flanking","flanking( c_before , c_after )",116,131
+8,8,67,3,10,"can_open_and_close@134-143@commonmark/inlines.py","commonmark/inlines.py","can_open_and_close","can_open_and_close( c , c_before , c_after )",134,143
+9,1,57,7,9,"__init__@162-170@commonmark/inlines.py","commonmark/inlines.py","__init__","__init__( self , cc , numdelims , node , previous , can_open , can_close )",162,170
+8,1,50,6,8,"__init__@182-189@commonmark/inlines.py","commonmark/inlines.py","__init__","__init__( self , node , previous , previous_delimiter , index , image )",182,189
+4,4,43,2,7,"is_odd_match@192-198@commonmark/inlines.py","commonmark/inlines.py","is_odd_match","is_odd_match( opener , closer )",192,198
+7,3,41,3,11,"move_siblings_between@201-211@commonmark/inlines.py","commonmark/inlines.py","move_siblings_between","move_siblings_between( first , last , new_parent )",201,211
+21,2,126,2,23,"__init__@222-244@commonmark/inlines.py","commonmark/inlines.py","__init__","__init__( self , options = None )",222,244
+7,2,50,2,11,"match@246-256@commonmark/inlines.py","commonmark/inlines.py","match","match( self , regexString )",246,256
+5,2,31,1,7,"peek@258-264@commonmark/inlines.py","commonmark/inlines.py","peek","peek( self )",258,264
+3,1,14,1,5,"spnl@266-270@commonmark/inlines.py","commonmark/inlines.py","spnl","spnl( self )",266,270
+21,6,151,2,24,"parseBackticks@276-299@commonmark/inlines.py","commonmark/inlines.py","parseBackticks","parseBackticks( self , block )",276,299
+17,5,101,2,26,"parseBackslash@301-326@commonmark/inlines.py","commonmark/inlines.py","parseBackslash","parseBackslash( self , block )",301,326
+21,3,130,2,26,"parseAutolink@328-353@commonmark/inlines.py","commonmark/inlines.py","parseAutolink","parseAutolink( self , block )",328,353
+9,2,48,2,10,"parseHtmlTag@355-364@commonmark/inlines.py","commonmark/inlines.py","parseHtmlTag","parseHtmlTag( self , block )",355,364
+10,4,79,2,18,"scanDelims@366-383@commonmark/inlines.py","commonmark/inlines.py","scanDelims","scanDelims( self , c )",366,383
+9,3,42,2,13,"_count_delims@385-397@commonmark/inlines.py","commonmark/inlines.py","_count_delims","_count_delims( self , c )",385,397
+20,5,128,3,24,"handleDelim@399-422@commonmark/inlines.py","commonmark/inlines.py","handleDelim","handleDelim( self , cc , block )",399,422
+7,3,49,2,8,"removeDelimiter@424-431@commonmark/inlines.py","commonmark/inlines.py","removeDelimiter","removeDelimiter( self , delim )",424,431
+4,2,24,2,4,"removeDelimitersBetween@434-437@commonmark/inlines.py","commonmark/inlines.py","removeDelimitersBetween","removeDelimitersBetween( bottom , top )",434,437
+22,8,149,2,40,"processEmphasis@439-478@commonmark/inlines.py","commonmark/inlines.py","processEmphasis","processEmphasis( self , stack_bottom )",439,478
+5,3,32,2,6,"_first_delimiter_above@480-485@commonmark/inlines.py","commonmark/inlines.py","_first_delimiter_above","_first_delimiter_above( self , stack_bottom )",480,485
+9,7,75,4,13,"_find_opener@488-500@commonmark/inlines.py","commonmark/inlines.py","_find_opener","_find_opener( closer , stack_bottom , openers_bottom , odd_match )",488,500
+26,6,168,3,40,"_emphasize@502-541@commonmark/inlines.py","commonmark/inlines.py","_emphasize","_emphasize( self , opener , closer )",502,541
+6,2,42,2,10,"_close_quote@544-553@commonmark/inlines.py","commonmark/inlines.py","_close_quote","_close_quote( opener , closer )",544,553
+4,3,30,2,4,"_remove_delimiters_above@555-558@commonmark/inlines.py","commonmark/inlines.py","_remove_delimiters_above","_remove_delimiters_above( self , stack_bottom )",555,558
+6,2,34,1,11,"parseLinkTitle@560-570@commonmark/inlines.py","commonmark/inlines.py","parseLinkTitle","parseLinkTitle( self )",560,570
+7,3,51,1,12,"parseLinkDestination@572-583@commonmark/inlines.py","commonmark/inlines.py","parseLinkDestination","parseLinkDestination( self )",572,583
+6,3,48,1,8,"_parse_bare_destination@585-592@commonmark/inlines.py","commonmark/inlines.py","_parse_bare_destination","_parse_bare_destination( self )",585,592
+19,9,109,1,23,"_skip_bare_destination@594-616@commonmark/inlines.py","commonmark/inlines.py","_skip_bare_destination","_skip_bare_destination( self )",594,616
+6,3,35,1,12,"parseLinkLabel@618-629@commonmark/inlines.py","commonmark/inlines.py","parseLinkLabel","parseLinkLabel( self )",618,629
+7,1,42,2,14,"parseOpenBracket@631-644@commonmark/inlines.py","commonmark/inlines.py","parseOpenBracket","parseOpenBracket( self , block )",631,644
+11,2,69,2,20,"parseBang@646-665@commonmark/inlines.py","commonmark/inlines.py","parseBang","parseBang( self , block )",646,665
+29,8,181,2,49,"parseCloseBracket@667-715@commonmark/inlines.py","commonmark/inlines.py","parseCloseBracket","parseCloseBracket( self , block )",667,715
+20,5,115,1,26,"_try_inline_link@717-742@commonmark/inlines.py","commonmark/inlines.py","_try_inline_link","_try_inline_link( self )",717,742
+16,6,105,3,26,"_try_reference_link@744-769@commonmark/inlines.py","commonmark/inlines.py","_try_reference_link","_try_reference_link( self , opener , startpos )",744,769
+6,3,33,1,7,"_deactivate_link_openers@771-777@commonmark/inlines.py","commonmark/inlines.py","_deactivate_link_openers","_deactivate_link_openers( self )",771,777
+5,2,46,4,5,"addBracket@779-783@commonmark/inlines.py","commonmark/inlines.py","addBracket","addBracket( self , node , index , image )",779,783
+2,1,14,1,2,"removeBracket@785-786@commonmark/inlines.py","commonmark/inlines.py","removeBracket","removeBracket( self )",785,786
+7,2,37,2,8,"parseEntity@788-795@commonmark/inlines.py","commonmark/inlines.py","parseEntity","parseEntity( self , block )",788,795
+12,3,89,2,16,"parseString@797-812@commonmark/inlines.py","commonmark/inlines.py","parseString","parseString( self , block )",797,812
+15,6,121,2,22,"parseNewline@814-835@commonmark/inlines.py","commonmark/inlines.py","parseNewline","parseNewline( self , block )",814,835
+11,3,70,3,16,"parseReference@837-852@commonmark/inlines.py","commonmark/inlines.py","parseReference","parseReference( self , s , refmap )",837,852
+19,6,101,1,28,"_parse_reference_definition@854-881@commonmark/inlines.py","commonmark/inlines.py","_parse_reference_definition","_parse_reference_definition( self )",854,881
+17,6,85,1,29,"_parse_reference_title@883-911@commonmark/inlines.py","commonmark/inlines.py","_parse_reference_title","_parse_reference_title( self )",883,911
+2,1,21,2,3,"parseEmphasisDelim@913-915@commonmark/inlines.py","commonmark/inlines.py","parseEmphasisDelim","parseEmphasisDelim( self , block )",913,915
+4,2,34,2,5,"parseSmartQuote@917-921@commonmark/inlines.py","commonmark/inlines.py","parseSmartQuote","parseSmartQuote( self , block )",917,921
+2,2,22,2,3,"parseAutolinkOrHtmlTag@923-925@commonmark/inlines.py","commonmark/inlines.py","parseAutolinkOrHtmlTag","parseAutolinkOrHtmlTag( self , block )",923,925
+9,3,59,2,16,"parseInline@927-942@commonmark/inlines.py","commonmark/inlines.py","parseInline","parseInline( self , block )",927,942
+8,2,51,2,12,"parseInlines@944-955@commonmark/inlines.py","commonmark/inlines.py","parseInlines","parseInlines( self , block )",944,955
+2,1,21,1,2,"is_container@10-11@commonmark/node.py","commonmark/node.py","is_container","is_container( node )",10,11
+4,1,22,2,4,"__init__@16-19@commonmark/node.py","commonmark/node.py","__init__","__init__( self , root )",16,19
+21,7,106,1,26,"__next__@21-46@commonmark/node.py","commonmark/node.py","__next__","__next__( self )",21,46
+2,1,7,1,2,"__iter__@50-51@commonmark/node.py","commonmark/node.py","__iter__","__iter__( self )",50,51
+9,2,32,1,10,"nxt@53-62@commonmark/node.py","commonmark/node.py","nxt","nxt( self )",53,62
+3,1,23,3,3,"resume_at@64-66@commonmark/node.py","commonmark/node.py","resume_at","resume_at( self , node , entering )",64,66
+24,1,125,3,24,"__init__@70-93@commonmark/node.py","commonmark/node.py","__init__","__init__( self , node_type , sourcepos )",70,93
+2,1,18,1,2,"__repr__@95-96@commonmark/node.py","commonmark/node.py","__repr__","__repr__( self )",95,96
+3,1,15,1,3,"pretty@98-100@commonmark/node.py","commonmark/node.py","pretty","pretty( self )",98,100
+11,5,58,1,11,"normalize@102-112@commonmark/node.py","commonmark/node.py","normalize","normalize( self )",102,112
+2,1,10,1,2,"is_container@114-115@commonmark/node.py","commonmark/node.py","is_container","is_container( self )",114,115
+10,2,53,2,10,"append_child@117-126@commonmark/node.py","commonmark/node.py","append_child","append_child( self , child )",117,126
+10,2,53,2,10,"prepend_child@128-137@commonmark/node.py","commonmark/node.py","prepend_child","prepend_child( self , child )",128,137
+12,5,76,1,14,"unlink@139-152@commonmark/node.py","commonmark/node.py","unlink","unlink( self )",139,152
+10,3,61,2,10,"insert_after@154-163@commonmark/node.py","commonmark/node.py","insert_after","insert_after( self , sibling )",154,163
+10,3,61,2,10,"insert_before@165-174@commonmark/node.py","commonmark/node.py","insert_before","insert_before( self , sibling )",165,174
+2,1,10,1,2,"walker@176-177@commonmark/node.py","commonmark/node.py","walker","walker( self )",176,177
+2,1,17,1,3,"is_blank@68-70@commonmark/blocks.py","commonmark/blocks.py","is_blank","is_blank( s )",68,70
+2,1,13,1,2,"is_space_or_tab@73-74@commonmark/blocks.py","commonmark/blocks.py","is_space_or_tab","is_space_or_tab( s )",73,74
+5,2,24,2,5,"peek@77-81@commonmark/blocks.py","commonmark/blocks.py","peek","peek( ln , pos )",77,81
+12,5,53,1,15,"ends_with_blank_line@84-98@commonmark/blocks.py","commonmark/blocks.py","ends_with_blank_line","ends_with_blank_line( block )",84,98
+18,6,133,2,26,"parse_list_marker@101-126@commonmark/blocks.py","commonmark/blocks.py","parse_list_marker","parse_list_marker( parser , container )",101,126
+22,5,153,3,27,"_match_list_marker@129-155@commonmark/blocks.py","commonmark/blocks.py","_match_list_marker","_match_list_marker( rest , container , marker_offset )",129,155
+17,7,125,1,25,"_consume_spaces_after_marker@158-182@commonmark/blocks.py","commonmark/blocks.py","_consume_spaces_after_marker","_consume_spaces_after_marker( parser )",158,182
+4,3,52,2,9,"lists_match@185-193@commonmark/blocks.py","commonmark/blocks.py","lists_match","lists_match( list_data , item_data )",185,193
+8,5,76,2,11,"is_closing_fence@196-206@commonmark/blocks.py","commonmark/blocks.py","is_closing_fence","is_closing_fence( parser , container )",196,206
+2,1,15,2,2,"continue_@218-219@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",218,219
+2,1,12,2,2,"finalize@222-223@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",222,223
+2,1,7,1,2,"can_contain@226-227@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",226,227
+2,1,15,2,2,"continue_@232-233@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",232,233
+2,1,9,1,2,"can_contain@236-237@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",236,237
+2,1,15,2,2,"continue_@242-243@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",242,243
+14,8,82,2,17,"finalize@246-262@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",246,262
+2,1,9,1,2,"can_contain@265-266@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",265,266
+10,4,77,2,10,"continue_@271-280@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",271,280
+2,1,9,1,2,"can_contain@283-284@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",283,284
+14,4,85,2,15,"continue_@289-303@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",289,303
+2,1,9,1,2,"can_contain@306-307@commonmark/blocks.py","commonmark/blocks.py","can_contain","can_contain( t )",306,307
+4,2,32,2,4,"continue_@322-325@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",322,325
+10,4,68,2,12,"_continue_fenced@328-339@commonmark/blocks.py","commonmark/blocks.py","_continue_fenced","_continue_fenced( parser , container )",328,339
+8,3,40,1,8,"_continue_indented@342-349@commonmark/blocks.py","commonmark/blocks.py","_continue_indented","_continue_indented( parser )",342,349
+11,2,87,2,14,"finalize@352-365@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",352,365
+6,4,40,2,6,"continue_@372-377@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",372,377
+3,1,33,2,4,"finalize@380-383@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",380,383
+4,2,24,2,4,"continue_@390-393@commonmark/blocks.py","commonmark/blocks.py","continue_","continue_( parser = None , container = None )",390,393
+11,5,76,2,13,"finalize@396-408@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( parser = None , block = None )",396,408
+11,4,88,2,13,"block_quote@425-437@commonmark/blocks.py","commonmark/blocks.py","block_quote","block_quote( parser , container = None )",425,437
+19,3,147,2,22,"atx_heading@440-461@commonmark/blocks.py","commonmark/blocks.py","atx_heading","atx_heading( parser , container = None )",440,461
+18,3,113,2,19,"fenced_code_block@464-482@commonmark/blocks.py","commonmark/blocks.py","fenced_code_block","fenced_code_block( parser , container = None )",464,482
+12,7,106,2,15,"html_block@485-499@commonmark/blocks.py","commonmark/blocks.py","html_block","html_block( parser , container = None )",485,499
+26,8,178,2,28,"setext_heading@502-529@commonmark/blocks.py","commonmark/blocks.py","setext_heading","setext_heading( parser , container = None )",502,529
+9,3,72,2,9,"thematic_break@532-540@commonmark/blocks.py","commonmark/blocks.py","thematic_break","thematic_break( parser , container = None )",532,540
+13,6,101,2,18,"list_item@543-560@commonmark/blocks.py","commonmark/blocks.py","list_item","list_item( parser , container = None )",543,560
+9,4,60,2,11,"indented_code_block@563-573@commonmark/blocks.py","commonmark/blocks.py","indented_code_block","indented_code_block( parser , container = None )",563,573
+23,2,147,2,23,"__init__@577-599@commonmark/blocks.py","commonmark/blocks.py","__init__","__init__( self , options = None )",577,599
+6,2,57,1,10,"add_line@601-610@commonmark/blocks.py","commonmark/blocks.py","add_line","add_line( self )",601,610
+9,2,89,3,13,"add_child@612-624@commonmark/blocks.py","commonmark/blocks.py","add_child","add_child( self , tag , offset )",612,624
+7,3,52,1,8,"close_unmatched_blocks@626-633@commonmark/blocks.py","commonmark/blocks.py","close_unmatched_blocks","close_unmatched_blocks( self )",626,633
+26,8,133,1,29,"find_next_nonspace@635-663@commonmark/blocks.py","commonmark/blocks.py","find_next_nonspace","find_next_nonspace( self )",635,663
+4,1,24,1,4,"advance_next_nonspace@665-668@commonmark/blocks.py","commonmark/blocks.py","advance_next_nonspace","advance_next_nonspace( self )",665,668
+29,8,149,3,30,"advance_offset@670-699@commonmark/blocks.py","commonmark/blocks.py","advance_offset","advance_offset( self , count , columns )",670,699
+7,2,51,2,12,"incorporate_line@701-712@commonmark/blocks.py","commonmark/blocks.py","incorporate_line","incorporate_line( self , ln )",701,712
+8,1,52,2,10,"_start_line@714-723@commonmark/blocks.py","commonmark/blocks.py","_start_line","_start_line( self , ln )",714,723
+18,6,106,1,24,"_match_open_containers@725-748@commonmark/blocks.py","commonmark/blocks.py","_match_open_containers","_match_open_containers( self )",725,748
+16,6,103,2,24,"_open_new_blocks@750-773@commonmark/blocks.py","commonmark/blocks.py","_open_new_blocks","_open_new_blocks( self , container )",750,773
+7,3,48,2,8,"_try_block_starts@775-782@commonmark/blocks.py","commonmark/blocks.py","_try_block_starts","_try_block_starts( self , container )",775,782
+17,10,133,2,24,"_add_line_to_container@784-807@commonmark/blocks.py","commonmark/blocks.py","_add_line_to_container","_add_line_to_container( self , container )",784,807
+7,3,38,2,11,"_propagate_last_line_blank@809-819@commonmark/blocks.py","commonmark/blocks.py","_propagate_last_line_blank","_propagate_last_line_blank( self , container )",809,819
+7,6,54,2,13,"_ignores_blank_line@821-833@commonmark/blocks.py","commonmark/blocks.py","_ignores_blank_line","_ignores_blank_line( self , container )",821,833
+5,3,49,2,6,"_closes_html_block@835-840@commonmark/blocks.py","commonmark/blocks.py","_closes_html_block","_closes_html_block( self , container )",835,840
+6,1,54,3,13,"finalize@842-854@commonmark/blocks.py","commonmark/blocks.py","finalize","finalize( self , block , line_number )",842,854
+11,5,89,2,15,"process_inlines@856-870@commonmark/blocks.py","commonmark/blocks.py","process_inlines","process_inlines( self , block )",856,870
+20,5,156,2,22,"parse@872-893@commonmark/blocks.py","commonmark/blocks.py","parse","parse( self , my_input )",872,893

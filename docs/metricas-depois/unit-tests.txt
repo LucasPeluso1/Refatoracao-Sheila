@@ -1,81 +1,23 @@
 [document]
-	Title: 
-	Info: 
-	Destination: 
 	Sourcepos: [[1, 1], [1, 2]]
-	Info: 
-	Literal: 
 	Children:
-		-> [document]
-			-> Title: 
-			-> Info: 
-			-> Destination: 
-			-> Sourcepos: [[1, 1], [1, 2]]
-			-> Info: 
-			-> Literal: 
-			-> Children:
 		-> [list]
-			-> Title: 
-			-> Info: 
-			-> Destination: 
 			-> Sourcepos: [[1, 1], [1, 2]]
-			-> Info: 
-			-> Literal: 
 			-> List Data: 
 				-> [type] = ordered
 				-> [start] = 1
 				-> [delimiter] = .
 				-> [padding] = 3
 			-> Children:
-		-> [item]
-			-> Title: 
-			-> Info: 
-			-> Destination: 
-			-> Sourcepos: [[1, 1], [1, 2]]
-			-> Info: 
-			-> Literal: 
-			-> List Data: 
-				-> [type] = ordered
-				-> [start] = 1
-				-> [delimiter] = .
-				-> [padding] = 3
-			-> Children:
-		-> [item]
-			-> Title: 
-			-> Info: 
-			-> Destination: 
-			-> Sourcepos: [[1, 1], [1, 2]]
-			-> Info: 
-			-> Literal: 
-			-> List Data: 
-				-> [type] = ordered
-				-> [start] = 1
-				-> [delimiter] = .
-				-> [padding] = 3
-			-> Children:
-		-> [list]
-			-> Title: 
-			-> Info: 
-			-> Destination: 
-			-> Sourcepos: [[1, 1], [1, 2]]
-			-> Info: 
-			-> Literal: 
-			-> List Data: 
-				-> [type] = ordered
-				-> [start] = 1
-				-> [delimiter] = .
-				-> [padding] = 3
-			-> Children:
-		-> [document]
-			-> Title: 
-			-> Info: 
-			-> Destination: 
-			-> Sourcepos: [[1, 1], [1, 2]]
-			-> Info: 
-			-> Literal: 
-			-> Children:
+				-> [item]
+					-> Sourcepos: [[1, 1], [1, 2]]
+					-> List Data: 
+						-> [type] = ordered
+						-> [start] = 1
+						-> [delimiter] = .
+						-> [padding] = 3
 ...............
 ----------------------------------------------------------------------
-Ran 15 tests in 4.140s
+Ran 15 tests in 5.019s
 
 OK

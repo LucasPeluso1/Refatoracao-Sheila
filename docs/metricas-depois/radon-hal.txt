@@ -1,68 +1,68 @@
 commonmark/common.py:
-    h1: 4
-    h2: 68
-    N1: 41
-    N2: 82
-    vocabulary: 72
-    length: 123
-    calculated_length: 421.94747320502313
-    volume: 758.9007751774044
-    difficulty: 2.411764705882353
-    effort: 1830.2901048396222
-    time: 101.68278360220124
-    bugs: 0.2529669250591348
+    h1: 3
+    h2: 65
+    N1: 39
+    N2: 78
+    vocabulary: 68
+    length: 117
+    calculated_length: 396.208795349013
+    volume: 712.2331524262897
+    difficulty: 1.8
+    effort: 1282.0196743673216
+    time: 71.22331524262898
+    bugs: 0.23741105080876324
 commonmark/cmark.py:
-    h1: 4
-    h2: 8
-    N1: 5
-    N2: 8
-    vocabulary: 12
-    length: 13
-    calculated_length: 32.0
-    volume: 46.604512509375034
-    difficulty: 2.0
-    effort: 93.20902501875007
-    time: 5.178279167708337
-    bugs: 0.015534837503125011
+    h1: 1
+    h2: 2
+    N1: 1
+    N2: 2
+    vocabulary: 3
+    length: 3
+    calculated_length: 2.0
+    volume: 4.754887502163469
+    difficulty: 0.5
+    effort: 2.3774437510817346
+    time: 0.1320802083934297
+    bugs: 0.0015849625007211565
 commonmark/dump.py:
-    h1: 10
-    h2: 98
-    N1: 81
-    N2: 153
-    vocabulary: 108
-    length: 234
-    calculated_length: 681.460845672164
-    volume: 1580.6436755062518
-    difficulty: 7.8061224489795915
-    effort: 12338.698079206966
-    time: 685.4832266226092
-    bugs: 0.5268812251687506
+    h1: 4
+    h2: 30
+    N1: 19
+    N2: 38
+    vocabulary: 34
+    length: 57
+    calculated_length: 155.20671786825557
+    volume: 289.9853819512694
+    difficulty: 2.533333333333333
+    effort: 734.6296342765492
+    time: 40.81275745980829
+    bugs: 0.09666179398375646
 commonmark/main.py:
-    h1: 2
-    h2: 6
-    N1: 5
-    N2: 10
-    vocabulary: 8
-    length: 15
-    calculated_length: 17.509775004326936
-    volume: 45.0
-    difficulty: 1.6666666666666667
-    effort: 75.0
-    time: 4.166666666666667
-    bugs: 0.015
+    h1: 0
+    h2: 0
+    N1: 0
+    N2: 0
+    vocabulary: 0
+    length: 0
+    calculated_length: 0
+    volume: 0
+    difficulty: 0
+    effort: 0
+    time: 0.0
+    bugs: 0.0
 commonmark/normalize_reference.py:
-    h1: 20
-    h2: 86
-    N1: 72
-    N2: 136
-    vocabulary: 106
-    length: 208
-    calculated_length: 639.0973308021277
-    volume: 1399.4074545491453
-    difficulty: 15.813953488372093
-    effort: 22130.164397521366
-    time: 1229.453577640076
-    bugs: 0.4664691515163818
+    h1: 1
+    h2: 1
+    N1: 1
+    N2: 1
+    vocabulary: 2
+    length: 2
+    calculated_length: 0.0
+    volume: 2.0
+    difficulty: 0.5
+    effort: 1.0
+    time: 0.05555555555555555
+    bugs: 0.0006666666666666666
 commonmark/__init__.py:
     h1: 0
     h2: 0
@@ -76,32 +76,19 @@ commonmark/__init__.py:
     effort: 0
     time: 0.0
     bugs: 0.0
-commonmark/entitytrans.py:
-    h1: 10
-    h2: 24
-    N1: 16
-    N2: 30
-    vocabulary: 34
-    length: 46
-    calculated_length: 143.2583809661814
-    volume: 234.02329069751565
-    difficulty: 6.25
-    effort: 1462.6455668594729
-    time: 81.25808704774849
-    bugs: 0.07800776356583855
 commonmark/inlines.py:
-    h1: 16
-    h2: 290
-    N1: 222
-    N2: 418
-    vocabulary: 306
-    length: 640
-    calculated_length: 2436.173636104331
-    volume: 5284.728219323297
-    difficulty: 11.53103448275862
-    effort: 60938.383329024495
-    time: 3385.465740501361
-    bugs: 1.7615760731077656
+    h1: 18
+    h2: 299
+    N1: 209
+    N2: 395
+    vocabulary: 317
+    length: 604
+    calculated_length: 2534.035150611195
+    volume: 5018.236774204202
+    difficulty: 11.889632107023411
+    effort: 59664.98907122388
+    time: 3314.7216150679933
+    bugs: 1.6727455914014009
 commonmark/node.py:
     h1: 6
     h2: 19
@@ -116,31 +103,31 @@ commonmark/node.py:
     time: 36.173195583508374
     bugs: 0.057274226340554936
 commonmark/blocks.py:
-    h1: 17
-    h2: 312
-    N1: 199
-    N2: 381
-    vocabulary: 329
-    length: 580
-    calculated_length: 2654.5323605862777
-    volume: 4849.92738876644
-    difficulty: 10.379807692307692
-    effort: 50341.31361705165
-    time: 2796.7396453917586
-    bugs: 1.6166424629221468
+    h1: 18
+    h2: 315
+    N1: 196
+    N2: 371
+    vocabulary: 333
+    length: 567
+    calculated_length: 2689.3091758179544
+    volume: 4751.107534129406
+    difficulty: 10.6
+    effort: 50361.739861771704
+    time: 2797.8744367650947
+    bugs: 1.5837025113764687
 commonmark/render/rst.py:
-    h1: 9
-    h2: 38
-    N1: 24
-    N2: 47
-    vocabulary: 47
-    length: 71
-    calculated_length: 227.95057052383706
-    volume: 394.37580846911226
-    difficulty: 5.565789473684211
-    effort: 2195.0127234530855
-    time: 121.9451513029492
-    bugs: 0.13145860282303742
+    h1: 10
+    h2: 40
+    N1: 25
+    N2: 49
+    vocabulary: 50
+    length: 74
+    calculated_length: 246.09640474436813
+    volume: 417.6453580433296
+    difficulty: 6.125
+    effort: 2558.077818015394
+    time: 142.11543433418854
+    bugs: 0.13921511934777653
 commonmark/render/__init__.py:
     h1: 0
     h2: 0
