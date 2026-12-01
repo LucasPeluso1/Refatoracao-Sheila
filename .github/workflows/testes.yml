@@ -1,0 +1,27 @@
+name: testes
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Instalar o projeto e as dependências de teste
+        run: pip install -e . pytest flake8
+      - name: Lint (flake8)
+        run: flake8 commonmark tests
+      - name: Suíte da spec CommonMark e testes unitários (pytest)
+        run: python -m pytest -q tests
+      - name: Runner legado da spec
+        run: python commonmark/tests/run_spec_tests.py -np
