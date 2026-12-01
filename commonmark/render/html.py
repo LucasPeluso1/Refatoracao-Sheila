@@ -4,15 +4,17 @@ from commonmark.common import escape_xml
 from commonmark.render.renderer import Renderer
 
 
+# The ^ anchor must apply to every protocol, hence the group.
 reUnsafeProtocol = re.compile(
-    r'^javascript:|vbscript:|file:|data:', re.IGNORECASE)
+    r'^(?:javascript|vbscript|file|data):', re.IGNORECASE)
 reSafeDataProtocol = re.compile(
     r'^data:image\/(?:png|gif|jpeg|webp)', re.IGNORECASE)
 
 
 def potentially_unsafe(url):
-    return re.search(reUnsafeProtocol, url) and \
-        (not re.search(reSafeDataProtocol, url))
+    """True if url uses a protocol that can run code (except safe images)."""
+    return bool(re.search(reUnsafeProtocol, url)) and \
+        not re.search(reSafeDataProtocol, url)
 
 
 class HtmlRenderer(Renderer):

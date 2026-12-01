@@ -2,8 +2,11 @@
 
 Cada teste foi escrito antes da correção e falhava na versão legada.
 """
+import pytest
+
 import commonmark
 from commonmark.inlines import InlineParser
+from commonmark.render.html import potentially_unsafe
 
 
 # --- D2: chave bracketAfter gravada e bracket_after lida ------------------
@@ -37,3 +40,27 @@ def test_d11_link_inline_incompleto_com_titulo():
 def test_d11_link_inline_completo_continua_funcionando():
     assert commonmark.commonmark('[a](/u "t")\n') == \
         '<p><a href="/u" title="t">a</a></p>\n'
+
+
+# --- D4: regex de protocolo perigoso só ancorava a 1ª alternativa ---------
+
+@pytest.mark.parametrize('url', [
+    'javascript:alert(1)', 'JavaScript:alert(1)', 'vbscript:msgbox',
+    'file:///etc/passwd', 'data:text/html,<b>x</b>',
+])
+def test_d4_protocolos_perigosos_continuam_bloqueados(url):
+    assert potentially_unsafe(url)
+
+
+@pytest.mark.parametrize('url', [
+    'http://ex.com/?q=data:x', 'https://ex.com/file:1',
+    'http://ex.com/vbscript:', 'data:image/png;base64,AAAA', '/local',
+])
+def test_d4_urls_seguras_nao_sao_bloqueadas(url):
+    assert not potentially_unsafe(url)
+
+
+def test_d4_modo_safe_mantem_link_seguro_com_data_no_meio():
+    ast = commonmark.Parser().parse('[x](http://ex.com/?q=data:x)\n')
+    html = commonmark.HtmlRenderer({'safe': True}).render(ast)
+    assert 'href="http://ex.com/?q=data:x"' in html
