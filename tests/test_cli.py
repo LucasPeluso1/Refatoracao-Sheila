@@ -40,3 +40,9 @@ def test_cli_grava_html_em_arquivo(tmp_path):
     destino = tmp_path / 'saida.html'
     assert cmark('-o', str(destino)) == ''
     assert destino.read_text(encoding='utf-8').startswith('<h1>Título</h1>')
+
+
+def test_d9_cli_respeita_o_arquivo_de_saida_com_ast(tmp_path):
+    destino = tmp_path / 'saida.txt'
+    assert cmark('-a', '-o', str(destino)) == ''
+    assert '[document]' in destino.read_text(encoding='utf-8')

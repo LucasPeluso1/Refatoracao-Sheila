@@ -136,3 +136,24 @@ def test_d6_folha_nao_tem_children():
     indice = next(i for i, linha in enumerate(linhas)
                   if linha.endswith('[text]'))
     assert not any('Children:' in linha for linha in linhas[indice:])
+
+
+# --- D7: commonmark(): mensagem de erro, docstring e formato 'ast' --------
+
+def test_d7_mensagem_de_erro_lista_todos_os_formatos():
+    with pytest.raises(ValueError) as erro:
+        commonmark.commonmark('x', 'pdf')
+    assert "'rst'" in str(erro.value)
+
+
+def test_d7_exemplo_da_docstring_esta_correto():
+    import doctest
+    import commonmark.main
+    falhas, total = doctest.testmod(commonmark.main)
+    assert total >= 1 and falhas == 0
+
+
+def test_d7_formato_ast_retorna_texto_em_vez_de_imprimir(capsys):
+    resultado = commonmark.commonmark('texto\n', 'ast')
+    assert capsys.readouterr().out == ''
+    assert resultado.startswith('[document]')

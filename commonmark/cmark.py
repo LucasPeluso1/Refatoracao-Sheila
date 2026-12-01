@@ -11,38 +11,26 @@ def main():
     parser.add_argument(
         'infile',
         nargs="?",
-        type=argparse.FileType('r'),
+        type=argparse.FileType('r', encoding='utf-8'),
         default=sys.stdin,
         help="Input Markdown file to parse, defaults to STDIN")
     parser.add_argument(
         '-o',
         nargs="?",
-        type=argparse.FileType('w'),
+        type=argparse.FileType('w', encoding='utf-8'),
         default=sys.stdout,
-        help="Output HTML/JSON file, defaults to STDOUT")
+        help="Output HTML/JSON/AST file, defaults to STDOUT")
     parser.add_argument('-a', action="store_true", help="Print formatted AST")
     parser.add_argument('-aj', action="store_true", help="Output JSON AST")
     args = parser.parse_args()
-    parser = commonmark.Parser()
-    f = args.infile
-    o = args.o
-    lines = []
-    for line in f:
-        lines.append(line)
-    data = "".join(lines)
-    ast = parser.parse(data)
-    if not args.a and not args.aj:
-        renderer = commonmark.HtmlRenderer()
-        o.write(renderer.render(ast))
-        exit()
-    if args.a:
-        # print ast
-        commonmark.dumpAST(ast)
-        exit()
 
-    # o.write(ast.to_JSON())
-    o.write(commonmark.dumpJSON(ast))
-    exit()
+    if args.a:
+        output_format = 'ast'
+    elif args.aj:
+        output_format = 'json'
+    else:
+        output_format = 'html'
+    args.o.write(commonmark.commonmark(args.infile.read(), output_format))
 
 
 if __name__ == '__main__':
