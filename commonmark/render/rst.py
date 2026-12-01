@@ -113,6 +113,25 @@ class ReStructuredTextRenderer(Renderer):
         self.out(self.indent_lines(node.literal))
         self.cr()
 
+    def thematic_break(self, node, entering):
+        # RST "transition": a line of 4 or more punctuation characters
+        self.cr()
+        self.cr()
+        self.out('----')
+        self.cr()
+
+    def html_block(self, node, entering):
+        self.cr()
+        self.out('.. raw:: html')
+        self.cr()
+        self.cr()
+        self.out(self.indent_lines(node.literal))
+        self.cr()
+
+    def html_inline(self, node, entering):
+        # RST has no inline raw HTML without a custom role: keep the text
+        self.out(node.literal)
+
     def list(self, node, entering):
         if entering:
             self.cr()

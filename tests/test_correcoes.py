@@ -183,3 +183,31 @@ def test_d7_formato_ast_retorna_texto_em_vez_de_imprimir(capsys):
     resultado = commonmark.commonmark('texto\n', 'ast')
     assert capsys.readouterr().out == ''
     assert resultado.startswith('[document]')
+
+
+# --- D8: o RST descartava em silêncio linhas horizontais e HTML ------------
+
+def html_do_rst(markdown):
+    """Converte o RST gerado em HTML com o docutils e falha se houver aviso."""
+    import io
+    docutils_core = pytest.importorskip('docutils.core')
+    avisos = io.StringIO()
+    html = docutils_core.publish_string(
+        rst(markdown), writer='html',
+        settings_overrides={'warning_stream': avisos, 'report_level': 1})
+    assert avisos.getvalue() == ''
+    return html.decode('utf-8')
+
+
+def test_d8_linha_horizontal_vira_transicao_rst():
+    assert '----' in rst('a\n\n---\n\nb\n')
+    assert '<hr' in html_do_rst('a\n\n---\n\nb\n')
+
+
+def test_d8_bloco_html_vira_diretiva_raw():
+    assert '.. raw:: html' in rst('<div>x</div>\n')
+    assert '<div>x</div>' in html_do_rst('a\n\n<div>x</div>\n')
+
+
+def test_d8_html_inline_nao_e_descartado():
+    assert rst('b <span>c</span>\n') == '\nb <span>c</span>\n'

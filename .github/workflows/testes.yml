@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Instalar o projeto e as dependências de teste
-        run: pip install -e . pytest flake8 hypothesis
+        run: pip install -e . pytest flake8 hypothesis docutils
       - name: Lint (flake8)
         run: flake8 commonmark tests
       - name: Suíte da spec CommonMark e testes unitários (pytest)
