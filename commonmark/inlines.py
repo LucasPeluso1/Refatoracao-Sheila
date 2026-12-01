@@ -817,7 +817,7 @@ class InlineParser(object):
                 # the potential title we found is not at the line end,
                 # but it could still be a legal link reference if we
                 # discard the title
-                title == ''
+                title = ''
                 # rewind before spaces
                 self.pos = beforetitle
                 # and instead check if the link URL is at the line end
