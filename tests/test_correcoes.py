@@ -92,3 +92,47 @@ def test_d5_json_irmaos_ficam_no_mesmo_nivel():
     documento = arvore_json('# t\n\ntexto\n')[0]
     assert [no['type'] for no in documento['children']] == \
         ['heading', 'paragraph']
+
+
+# --- D6: dumpAST imprimia campos vazios, nós repetidos e sem hierarquia ---
+
+def ast_texto(markdown):
+    import contextlib
+    import io
+    saida = io.StringIO()
+    with contextlib.redirect_stdout(saida):
+        commonmark.dumpAST(commonmark.Parser().parse(markdown))
+    return saida.getvalue()
+
+
+def test_d6_cada_no_aparece_uma_vez():
+    texto = ast_texto('> *a*\n')
+    for tipo in ('[document]', '[block_quote]', '[paragraph]', '[emph]',
+                 '[text]'):
+        assert texto.count(tipo) == 1, tipo
+
+
+def test_d6_filhos_ficam_mais_indentados_que_o_pai():
+    linhas = ast_texto('> *a*\n').splitlines()
+
+    def indentacao(tipo):
+        linha = next(item for item in linhas if item.endswith(tipo))
+        return len(linha) - len(linha.lstrip('\t'))
+
+    assert indentacao('[document]') < indentacao('[block_quote]') < \
+        indentacao('[paragraph]') < indentacao('[emph]') < \
+        indentacao('[text]')
+
+
+def test_d6_nao_imprime_campos_vazios_nem_info_duplicado():
+    texto = ast_texto('texto\n')
+    assert 'Title: \n' not in texto
+    assert 'Destination: \n' not in texto
+    assert texto.count('Info:') == 0
+
+
+def test_d6_folha_nao_tem_children():
+    linhas = ast_texto('texto\n').splitlines()
+    indice = next(i for i, linha in enumerate(linhas)
+                  if linha.endswith('[text]'))
+    assert not any('Children:' in linha for linha in linhas[indice:])
