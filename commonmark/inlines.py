@@ -575,41 +575,45 @@ class InlineParser:
         None if no match.
         """
         res = self.match(reLinkDestinationBraces)
-        if res is None:
-            if self.peek() == '<':
-                return None
-            # TODO handrolled parser; res should be None or the string
-            savepos = self.pos
-            openparens = 0
-            while True:
-                c = self.peek()
-                if c is None:
-                    break
-                if c == '\\' and re.search(
-                        reEscapable, self.subject[self.pos+1:self.pos+2]):
-                    self.pos += 1
-                    if self.peek() is not None:
-                        self.pos += 1
-                elif c == '(':
-                    self.pos += 1
-                    openparens += 1
-                elif c == ')':
-                    if openparens < 1:
-                        break
-                    else:
-                        self.pos += 1
-                        openparens -= 1
-                elif re.search(reWhitespaceChar, c):
-                    break
-                else:
-                    self.pos += 1
-            if self.pos == savepos and c != ')':
-                return None
-            res = self.subject[savepos:self.pos]
-            return normalize_uri(unescape_string(res))
-        else:
+        if res is not None:
             # chop off surrounding <..>:
             return normalize_uri(unescape_string(res[1:-1]))
+        if self.peek() == '<':
+            return None
+        return self._parse_bare_destination()
+
+    def _parse_bare_destination(self):
+        """Parse a destination without <...>: no spaces or control
+        characters, and parentheses only if balanced or escaped."""
+        savepos = self.pos
+        stop = self._skip_bare_destination()
+        if self.pos == savepos and stop != ')':
+            return None
+        return normalize_uri(unescape_string(self.subject[savepos:self.pos]))
+
+    def _skip_bare_destination(self):
+        """Advance to the end of a bare destination.
+
+        Returns the character that ended it (None at the end of input).
+        """
+        openparens = 0
+        while True:
+            c = self.peek()
+            if c is None or re.search(reWhitespaceChar, c):
+                return c
+            if c == '\\' and re.search(
+                    reEscapable, self.subject[self.pos + 1:self.pos + 2]):
+                self.pos += 2
+            elif c == '(':
+                self.pos += 1
+                openparens += 1
+            elif c == ')':
+                if openparens < 1:
+                    return c
+                self.pos += 1
+                openparens -= 1
+            else:
+                self.pos += 1
 
     def parseLinkLabel(self):
         """
@@ -829,33 +833,57 @@ class InlineParser:
         return True
 
     def parseReference(self, s, refmap):
-        """Attempt to parse a link reference, modifying refmap."""
+        """Attempt to parse a link reference definition at the start of s.
+
+        On success, add it to refmap (unless the label is already defined)
+        and return the number of characters consumed; otherwise return 0.
+        """
         self.subject = s
         self.pos = 0
-        startpos = self.pos
+        definition = self._parse_reference_definition()
+        if definition is None:
+            self.pos = 0
+            return 0
+        label, dest, title = definition
+        if label not in refmap:
+            refmap[label] = {'destination': dest, 'title': title}
+        return self.pos
 
-        # label:
+    def _parse_reference_definition(self):
+        """Parse [label]: destination "title" up to the end of the line.
+
+        Returns (normalized label, destination, title) or None.
+        """
         match_chars = self.parseLinkLabel()
-        if match_chars == 0 or match_chars == 2:
-            return 0
-        else:
-            rawlabel = self.subject[:match_chars]
+        if match_chars in (0, 2):  # no label, or an empty one: []
+            return None
+        rawlabel = self.subject[:match_chars]
 
-        # colon:
-        if (self.peek() == ':'):
-            self.pos += 1
-        else:
-            self.pos = startpos
-            return 0
+        if self.peek() != ':':
+            return None
+        self.pos += 1
 
-        # link url
         self.spnl()
-
         dest = self.parseLinkDestination()
         if dest is None:
-            self.pos = startpos
-            return 0
+            return None
 
+        title = self._parse_reference_title()
+        if title is None:
+            return None
+
+        normlabel = normalize_reference(rawlabel)
+        if normlabel == '':
+            # label must contain non-whitespace characters
+            return None
+        return normlabel, dest, title
+
+    def _parse_reference_title(self):
+        """Parse the optional title of a reference definition.
+
+        Whatever comes last must end the line. Returns the title ('' if
+        there is none) or None if the line does not end there.
+        """
         beforetitle = self.pos
         self.spnl()
         title = None
@@ -866,37 +894,19 @@ class InlineParser:
             # rewind before spaces
             self.pos = beforetitle
 
-        # make sure we're at line end:
-        at_line_end = True
+        if self.match(reSpaceAtEndOfLine) is not None:
+            return title
+        if title == '':
+            # As in commonmark.js, an empty title that does not end the
+            # line makes the whole definition invalid.
+            return None
+        # The title is not at the line end, but this can still be a link
+        # reference if we discard the title and the destination ends the
+        # line (defect D1 lived here).
+        self.pos = beforetitle
         if self.match(reSpaceAtEndOfLine) is None:
-            if title == '':
-                at_line_end = False
-            else:
-                # the potential title we found is not at the line end,
-                # but it could still be a legal link reference if we
-                # discard the title
-                title = ''
-                # rewind before spaces
-                self.pos = beforetitle
-                # and instead check if the link URL is at the line end
-                at_line_end = self.match(reSpaceAtEndOfLine) is not None
-
-        if not at_line_end:
-            self.pos = startpos
-            return 0
-
-        normlabel = normalize_reference(rawlabel)
-        if normlabel == '':
-            # label must contain non-whitespace characters
-            self.pos = startpos
-            return 0
-
-        if not refmap.get(normlabel):
-            refmap[normlabel] = {
-                'destination': dest,
-                'title': title
-            }
-        return (self.pos - startpos)
+            return None
+        return ''
 
     def parseEmphasisDelim(self, block):
         """Parse a run of * or _ (emphasis delimiters)."""
