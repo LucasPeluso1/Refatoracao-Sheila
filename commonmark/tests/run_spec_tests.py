@@ -1,17 +1,15 @@
 #!/usr/bin/env python
 # coding: utf-8
-from __future__ import division, print_function, unicode_literals
 import re
 import timeit
 import codecs
 import argparse
 import sys
-from builtins import str
 from commonmark.render.html import HtmlRenderer
 from commonmark.main import Parser, dumpAST
 
 
-class colors(object):
+class colors:
     HEADER = '\033[95m'
     OKBLUE = '\033[94m'
     OKGREEN = '\033[92m'
@@ -135,10 +133,7 @@ def main():
         while True:
             s = ""
             while True:
-                if sys.version_info >= (3, 0):
-                    inp = input(colors.OKBLUE + 'Markdown: ' + colors.ENDC)
-                else:
-                    inp = raw_input(colors.OKBLUE + 'Markdown: ' + colors.ENDC)  # noqa
+                inp = input(colors.OKBLUE + 'Markdown: ' + colors.ENDC)
 
                 if not inp == "end" and inp != "quit":
                     s += inp + "\n"

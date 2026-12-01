@@ -154,7 +154,7 @@ Os dois núcleos do parser concentram o débito: `blocks.py` é o único arquivo
 
 ## 3. Defeitos encontrados durante a engenharia reversa
 
-A leitura do código e o pylint revelaram defeitos reais que **a suíte da spec não detecta**. Todos foram reproduzidos no commit analisado. Na refatoração, cada um deve ganhar primeiro um teste que falha e depois a correção, em commit separado da refatoração.
+A leitura do código e o pylint revelaram nove defeitos reais (D1 a D9; D10 e D11 surgiram depois, durante a refatoração) que **a suíte da spec não detecta**. Todos foram reproduzidos no commit analisado. Na refatoração, cada um deve ganhar primeiro um teste que falha e depois a correção, em commit separado da refatoração.
 
 | ID | Local | Defeito | Reprodução / evidência |
 |---|---|---|---|
@@ -167,6 +167,10 @@ A leitura do código e o pylint revelaram defeitos reais que **a suíte da spec 
 | D7 | `main.py:25-26`, `main.py:31` | O exemplo da docstring está errado (`<em>hello</em>` em vez de `<em>hello!</em>`) e a mensagem de erro omite o formato `rst`, que é aceito | `commonmark('x', 'pdf')` gera `format must be 'html', 'json' or 'ast'` |
 | D8 | `render/rst.py` + `renderer.py:18` | O renderizador RST não trata `thematic_break`, `html_block`, `html_inline` e `custom_*`. Como o despacho usa `hasattr`, esses conteúdos **somem em silêncio** | `commonmark('a\n\n---\n\n<div>x</div>\n', 'rst')` gera `'\na\n'` |
 | D9 | `cmark.py:12-14`, `cmark.py:44-45` | Ramo de Python 2 com `reload` indefinido (pylint E0602). Com `-a`, a AST vai para o stdout e a opção `-o` é ignorada | pylint + inspeção |
+| D10 | `render/rst.py:153` (`heading`) | O sublinhado do título é medido pelo `literal` do primeiro filho: sai curto demais (RST inválido) quando o título tem ênfase ou link, e lança exceção quando o título é vazio ou começa com link/ênfase. **Encontrado depois do diagnóstico, pelo golden master da etapa de refatoração** | `commonmark('# foo *bar*\n', 'rst')` gera sublinhado de 4 caracteres para um título de 9; `commonmark('#\n', 'rst')` lança `AttributeError` (exemplos 49 e 183 da spec) |
+| D11 | `inlines.py:615-628` (`parseCloseBracket`) | Quando um link inline começa mas não fecha, a posição só é restaurada se o destino for inválido. O rótulo de referência é então lido no lugar errado: o texto é engolido e o link aponta para outro destino. O commonmark.js restaura a posição em qualquer falha. **Encontrado depois do diagnóstico, ao comparar com o commonmark.js durante a refatoração** | `commonmark('[a](/u [b]\n\n[b]: /bdest\n')` gera `<a href="/bdest">a</a>`; o esperado é `[a](/u <a href="/bdest">b</a>` |
+
+> **Situação após a refatoração:** D1 a D11 foram todos corrigidos, cada um com testes escritos antes da correção e em commit separado das refatorações. Detalhes em [`antes-depois/refatoracao.md`](antes-depois/refatoracao.md), seções 4, 5 e 10.
 
 Defeitos menores: `title` repetido na alternância de `reHtmlBlockOpen` (`blocks.py:23-24`), `^^` redundante em `reWhitespaceChar` (`inlines.py:75`) e erros de digitação em comentários (`blocks.py:521` "definitiosn", `inlines.py:574` "openeer").
 

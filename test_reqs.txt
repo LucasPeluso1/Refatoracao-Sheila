@@ -1,2 +1,4 @@
-flake8==3.9.2
-hypothesis==4.24.4
+docutils
+flake8
+hypothesis
+pytest

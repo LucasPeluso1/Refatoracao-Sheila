@@ -1,18 +1,17 @@
 Name                                Stmts   Miss Branch BrPart  Cover   Missing
 -------------------------------------------------------------------------------
-commonmark/__init__.py                  6      0      0      0   100%
-commonmark/blocks.py                  584     10    166      2    98%   188, 192, 196, 204, 313, 330, 383, 405, 540, 768
-commonmark/cmark.py                    33     33     10      0     0%   2-53
-commonmark/common.py                   72     22     12      3    70%   8-9, 16-20, 71-89, 106
-commonmark/dump.py                     72     30     54     15    48%   14-47, 52-53, 60->62, 62->64, 64->66, 67, 69, 71->73, 74, 75->77, 77->79, 83, 86->90, 90->94, 94->98, 99, 102->exit
-commonmark/entitytrans.py              33     33     20      0     0%   7-2353
-commonmark/inlines.py                 490     27    194     16    93%   15-19, 108-109, 180, 276-277, 284, 315-316, 332, 338, 340, 467-477, 526->519, 653->659, 663->671, 748, 851
-commonmark/main.py                     20      8     10      2    47%   31, 35-41
-commonmark/node.py                    135     23     36      0    83%   67-68, 98, 101-102, 117, 131-139, 168-176
-commonmark/normalize_reference.py      88     45     36      3    45%   22-29, 103-105, 118-165
+commonmark/__init__.py                  5      0      0      0   100%
+commonmark/blocks.py                  559      3    170      2    99%   233, 514, 742
+commonmark/cmark.py                    18     18      6      0     0%   2-37
+commonmark/common.py                   45      1      8      1    96%   72
+commonmark/dump.py                     47     14     22      0    68%   17, 21-32, 37
+commonmark/inlines.py                 531     18    178     11    96%   95-96, 142, 281, 376, 391-392, 403, 409, 411, 461, 549-553, 812, 921
+commonmark/main.py                     11      2      0      0    82%   37-38
+commonmark/node.py                    134     23     36      0    83%   65-66, 96, 99-100, 115, 129-137, 166-174
+commonmark/normalize_reference.py       5      0      0      0   100%
 commonmark/render/__init__.py           0      0      0      0   100%
-commonmark/render/html.py             160     17     58      5    85%   17, 68->72, 84, 190, 197, 203-206, 209-214, 224-226
-commonmark/render/renderer.py          21      0      6      0   100%
-commonmark/render/rst.py               95      4     24      2    95%   59-60, 104->107, 107->110, 149-151
+commonmark/render/html.py             158     17     58      5    85%   16, 67->71, 83, 189, 196, 202-205, 208-213, 223-225
+commonmark/render/renderer.py          20      0      6      0   100%
+commonmark/render/rst.py              110     15     24      2    87%   58-59, 103->106, 106->109, 118-121, 124-129, 133, 167-169
 -------------------------------------------------------------------------------
-TOTAL                                1809    252    626     48    84%
+TOTAL                                1643    111    508     21    92%

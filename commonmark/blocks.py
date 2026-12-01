@@ -1,5 +1,3 @@
-from __future__ import absolute_import, unicode_literals
-
 import re
 from enum import IntEnum
 
@@ -103,7 +101,36 @@ def ends_with_blank_line(block):
 def parse_list_marker(parser, container):
     """ Parse a list marker and return data on the marker (type,
     start, delimiter, bullet character, padding) or None."""
-    rest = parser.current_line[parser.next_nonspace:]
+    if parser.indent >= 4:
+        return None
+    match = _match_list_marker(
+        parser.current_line[parser.next_nonspace:], container, parser.indent)
+    if match is None:
+        return None
+    data, marker = match
+
+    # make sure we have spaces after
+    after_marker = parser.next_nonspace + len(marker)
+    if peek(parser.current_line, after_marker) not in (None, '\t', ' '):
+        return None
+
+    # if it interrupts paragraph, make sure first line isn't blank
+    if container.t == 'paragraph' and \
+            is_blank(parser.current_line[after_marker:]):
+        return None
+
+    # we've got a match! advance offset and calculate padding
+    parser.advance_next_nonspace()  # to start of marker
+    parser.advance_offset(len(marker), True)  # to end of marker
+    data['padding'] = len(marker) + _consume_spaces_after_marker(parser)
+    return data
+
+
+def _match_list_marker(rest, container, marker_offset):
+    """Match a bullet or ordered list marker at the start of rest.
+
+    Returns (list data, marker text) or None.
+    """
     data = {
         'type': None,
         'tight': True,  # lists are tight by default
@@ -111,62 +138,48 @@ def parse_list_marker(parser, container):
         'start': None,
         'delimiter': None,
         'padding': None,
-        'marker_offset': parser.indent,
+        'marker_offset': marker_offset,
     }
-    if parser.indent >= 4:
-        return None
     m = re.search(reBulletListMarker, rest)
-    m2 = re.search(reOrderedListMarker, rest)
     if m:
         data['type'] = 'bullet'
         data['bullet_char'] = m.group()[0]
-    elif m2 and (container.t != 'paragraph' or m2.group(1) == '1'):
-        m = m2
+        return data, m.group()
+    m = re.search(reOrderedListMarker, rest)
+    # an ordered list can only interrupt a paragraph if it starts with 1
+    if m and (container.t != 'paragraph' or m.group(1) == '1'):
         data['type'] = 'ordered'
         data['start'] = int(m.group(1))
         data['delimiter'] = m.group(2)
-    else:
-        return None
+        return data, m.group()
+    return None
 
-    # make sure we have spaces after
-    nextc = peek(parser.current_line, parser.next_nonspace + len(m.group()))
-    if not (nextc is None or nextc == '\t' or nextc == ' '):
-        return None
 
-    # if it interrupts paragraph, make sure first line isn't blank
-    if container.t == 'paragraph' and \
-       not re.search(
-           reNonSpace,
-           parser.current_line[parser.next_nonspace + len(m.group()):]):
-        return None
+def _consume_spaces_after_marker(parser):
+    """Advance over the spaces after a list marker.
 
-    # we've got a match! advance offset and calculate padding
-    parser.advance_next_nonspace()  # to start of marker
-    parser.advance_offset(len(m.group()), True)  # to end of marker
-    spaces_start_col = parser.column
-    spaces_start_offset = parser.offset
+    Returns how many of them belong to the marker's padding: all of them
+    (1 to 4), or just 1 when there are none, 5 or more (indented code) or
+    the item is blank.
+    """
+    start_column = parser.column
+    start_offset = parser.offset
     while True:
         parser.advance_offset(1, True)
         nextc = peek(parser.current_line, parser.offset)
-        if parser.column - spaces_start_col < 5 and \
-           is_space_or_tab(nextc):
-            pass
-        else:
+        if not (parser.column - start_column < 5 and is_space_or_tab(nextc)):
             break
     blank_item = peek(parser.current_line, parser.offset) is None
-    spaces_after_marker = parser.column - spaces_start_col
-    if spaces_after_marker >= 5 or \
-       spaces_after_marker < 1 or \
-       blank_item:
-        data['padding'] = len(m.group()) + 1
-        parser.column = spaces_start_col
-        parser.offset = spaces_start_offset
-        if is_space_or_tab(peek(parser.current_line, parser.offset)):
-            parser.advance_offset(1, True)
-    else:
-        data['padding'] = len(m.group()) + spaces_after_marker
+    spaces_after_marker = parser.column - start_column
+    if 1 <= spaces_after_marker < 5 and not blank_item:
+        return spaces_after_marker
 
-    return data
+    # rewind: the content starts one space after the marker
+    parser.column = start_column
+    parser.offset = start_offset
+    if is_space_or_tab(peek(parser.current_line, parser.offset)):
+        parser.advance_offset(1, True)
+    return 1
 
 
 def lists_match(list_data, item_data):
@@ -180,12 +193,30 @@ def lists_match(list_data, item_data):
         list_data.get('bullet_char') == item_data.get('bullet_char')
 
 
-class Block(object):
-    accepts_lines = None
+def is_closing_fence(parser, container):
+    """True if the current line closes the fenced code block container:
+    at most 3 spaces of indent, then at least as many fence characters
+    as the opening fence, then only spaces."""
+    line = parser.current_line
+    start = parser.next_nonspace
+    if parser.indent > 3 or start >= len(line) or \
+            line[start] != container.fence_char:
+        return False
+    match = re.search(reClosingCodeFence, line[start:])
+    return match is not None and len(match.group()) >= container.fence_length
+
+
+class Block:
+    """Behaviour of one block type. Subclasses override only what differs.
+
+    By default a block holds a single line (like a heading), has nothing
+    to do when finalized and cannot contain other blocks.
+    """
+    accepts_lines = False
 
     @staticmethod
     def continue_(parser=None, container=None):
-        return
+        return BlockContinue.NOT_MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -193,19 +224,13 @@ class Block(object):
 
     @staticmethod
     def can_contain(t):
-        return
+        return False
 
 
 class Document(Block):
-    accepts_lines = False
-
     @staticmethod
     def continue_(parser=None, container=None):
         return BlockContinue.MATCHED
-
-    @staticmethod
-    def finalize(parser=None, block=None):
-        return
 
     @staticmethod
     def can_contain(t):
@@ -213,8 +238,6 @@ class Document(Block):
 
 
 class List(Block):
-    accepts_lines = False
-
     @staticmethod
     def continue_(parser=None, container=None):
         return BlockContinue.MATCHED
@@ -244,8 +267,6 @@ class List(Block):
 
 
 class BlockQuote(Block):
-    accepts_lines = False
-
     @staticmethod
     def continue_(parser=None, container=None):
         ln = parser.current_line
@@ -259,17 +280,11 @@ class BlockQuote(Block):
         return BlockContinue.MATCHED
 
     @staticmethod
-    def finalize(parser=None, block=None):
-        return
-
-    @staticmethod
     def can_contain(t):
         return t != 'item'
 
 
 class Item(Block):
-    accepts_lines = False
-
     @staticmethod
     def continue_(parser=None, container=None):
         if parser.blank:
@@ -288,46 +303,16 @@ class Item(Block):
         return BlockContinue.MATCHED
 
     @staticmethod
-    def finalize(parser=None, block=None):
-        return
-
-    @staticmethod
     def can_contain(t):
         return t != 'item'
 
 
 class Heading(Block):
-    accepts_lines = False
-
-    @staticmethod
-    def continue_(parser=None, container=None):
-        # A heading can never container > 1 line, so fail to match:
-        return BlockContinue.NOT_MATCHED
-
-    @staticmethod
-    def finalize(parser=None, block=None):
-        return
-
-    @staticmethod
-    def can_contain(t):
-        return False
+    """A heading never spans more than one line (all defaults)."""
 
 
 class ThematicBreak(Block):
-    accepts_lines = False
-
-    @staticmethod
-    def continue_(parser=None, container=None):
-        # A thematic break can never container > 1 line, so fail to match:
-        return BlockContinue.NOT_MATCHED
-
-    @staticmethod
-    def finalize(parser=None, block=None):
-        return
-
-    @staticmethod
-    def can_contain(t):
-        return False
+    """A thematic break never spans more than one line (all defaults)."""
 
 
 class CodeBlock(Block):
@@ -335,31 +320,32 @@ class CodeBlock(Block):
 
     @staticmethod
     def continue_(parser=None, container=None):
-        ln = parser.current_line
-        indent = parser.indent
         if container.is_fenced:
-            match = indent <= 3 and \
-                len(ln) >= parser.next_nonspace + 1 and \
-                ln[parser.next_nonspace] == container.fence_char and \
-                re.search(reClosingCodeFence, ln[parser.next_nonspace:])
-            if match and len(match.group()) >= container.fence_length:
-                # closing fence - we're at end of line, so we can return
-                parser.finalize(container, parser.line_number)
-                return BlockContinue.LINE_CONSUMED
-            else:
-                # skip optional spaces of fence offset
-                i = container.fence_offset
-                while i > 0 and is_space_or_tab(peek(ln, parser.offset)):
-                    parser.advance_offset(1, True)
-                    i -= 1
+            return CodeBlock._continue_fenced(parser, container)
+        return CodeBlock._continue_indented(parser)
+
+    @staticmethod
+    def _continue_fenced(parser, container):
+        if is_closing_fence(parser, container):
+            # closing fence - we're at end of line, so we can return
+            parser.finalize(container, parser.line_number)
+            return BlockContinue.LINE_CONSUMED
+        # skip optional spaces of fence offset
+        i = container.fence_offset
+        while i > 0 and is_space_or_tab(
+                peek(parser.current_line, parser.offset)):
+            parser.advance_offset(1, True)
+            i -= 1
+        return BlockContinue.MATCHED
+
+    @staticmethod
+    def _continue_indented(parser):
+        if parser.indent >= CODE_INDENT:
+            parser.advance_offset(CODE_INDENT, True)
+        elif parser.blank:
+            parser.advance_next_nonspace()
         else:
-            # indented
-            if indent >= CODE_INDENT:
-                parser.advance_offset(CODE_INDENT, True)
-            elif parser.blank:
-                parser.advance_next_nonspace()
-            else:
-                return BlockContinue.NOT_MATCHED
+            return BlockContinue.NOT_MATCHED
         return BlockContinue.MATCHED
 
     @staticmethod
@@ -378,10 +364,6 @@ class CodeBlock(Block):
 
         block.string_content = None
 
-    @staticmethod
-    def can_contain(t):
-        return False
-
 
 class HtmlBlock(Block):
     accepts_lines = True
@@ -399,10 +381,6 @@ class HtmlBlock(Block):
         block.literal = re.sub(r'(\n *)+$', '', block.string_content)
         # allow GC
         block.string_content = None
-
-    @staticmethod
-    def can_contain(t):
-        return False
 
 
 class Paragraph(Block):
@@ -429,12 +407,8 @@ class Paragraph(Block):
         if has_reference_defs and is_blank(block.string_content):
             block.unlink()
 
-    @staticmethod
-    def can_contain(t):
-        return False
 
-
-class BlockStarts(object):
+class BlockStarts:
     """Block start functions. Each one returns a BlockStart value."""
     METHODS = [
         'block_quote',
@@ -599,7 +573,7 @@ class BlockStarts(object):
         return BlockStart.NO_MATCH
 
 
-class Parser(object):
+class Parser:
     def __init__(self, options=None):
         if options is None:
             options = {}
@@ -766,7 +740,8 @@ class Parser(object):
                 break
             if result != BlockContinue.MATCHED:
                 raise ValueError(
-                    'continue_ returned illegal value, must be 0, 1, or 2')
+                    'continue_ must return a BlockContinue, got %r'
+                    % (result,))
 
         self.all_closed = (container == self.oldtip)
         self.last_matched_container = container
@@ -819,13 +794,7 @@ class Parser(object):
         if self.blank and container.last_child:
             container.last_child.last_line_blank = True
 
-        last_line_blank = self.blank and \
-            not self._ignores_blank_line(container)
-        # propagate last_line_blank up through parents:
-        node = container
-        while node:
-            node.last_line_blank = last_line_blank
-            node = node.parent
+        self._propagate_last_line_blank(container)
 
         if self.blocks[container.t].accepts_lines:
             self.add_line()
@@ -836,6 +805,18 @@ class Parser(object):
             self.add_child('paragraph', self.offset)
             self.advance_next_nonspace()
             self.add_line()
+
+    def _propagate_last_line_blank(self, container):
+        """Mark container and its ancestors with whether this line is blank.
+
+        Blank lines decide whether lists are tight or loose.
+        """
+        last_line_blank = self.blank and \
+            not self._ignores_blank_line(container)
+        node = container
+        while node:
+            node.last_line_blank = last_line_blank
+            node = node.parent
 
     def _ignores_blank_line(self, container):
         """Blank lines do not count for tight/loose lists in these cases.
@@ -912,7 +893,15 @@ class Parser(object):
         return self.doc
 
 
-CAMEL_RE = re.compile("(.)([A-Z](?:[a-z]+|(?<=[a-z0-9].)))")
-Parser.blocks = dict(
-    (CAMEL_RE.sub(r'\1_\2', cls.__name__).lower(), cls)
-    for cls in Block.__subclasses__())
+# Block behaviour for each node type.
+Parser.blocks = {
+    'document': Document,
+    'list': List,
+    'block_quote': BlockQuote,
+    'item': Item,
+    'heading': Heading,
+    'thematic_break': ThematicBreak,
+    'code_block': CodeBlock,
+    'html_block': HtmlBlock,
+    'paragraph': Paragraph,
+}

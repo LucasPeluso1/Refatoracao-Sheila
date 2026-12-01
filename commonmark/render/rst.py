@@ -1,5 +1,3 @@
-from __future__ import unicode_literals
-
 
 from commonmark.render.renderer import Renderer
 
@@ -24,6 +22,7 @@ class ReStructuredTextRenderer(Renderer):
     def __init__(self, indent_char=' '):
         self.indent_char = indent_char
         self.indent_length = 0
+        self.heading_start = 0
 
     def lit(self, s):
         if s == '\n':
@@ -33,7 +32,7 @@ class ReStructuredTextRenderer(Renderer):
         else:
             indent = self.indent_char * self.indent_length
 
-        return super(ReStructuredTextRenderer, self).lit(indent + s)
+        return super().lit(indent + s)
 
     def cr(self):
         self.lit('\n')
@@ -114,6 +113,25 @@ class ReStructuredTextRenderer(Renderer):
         self.out(self.indent_lines(node.literal))
         self.cr()
 
+    def thematic_break(self, node, entering):
+        # RST "transition": a line of 4 or more punctuation characters
+        self.cr()
+        self.cr()
+        self.out('----')
+        self.cr()
+
+    def html_block(self, node, entering):
+        self.cr()
+        self.out('.. raw:: html')
+        self.cr()
+        self.cr()
+        self.out(self.indent_lines(node.literal))
+        self.cr()
+
+    def html_inline(self, node, entering):
+        # RST has no inline raw HTML without a custom role: keep the text
+        self.out(node.literal)
+
     def list(self, node, entering):
         if entering:
             self.cr()
@@ -150,12 +168,15 @@ class ReStructuredTextRenderer(Renderer):
             # Default to the last level if we're in too deep
             heading_char = heading_chars[-1]
 
-        heading_length = len(node.first_child.literal)
-        banner = heading_char * heading_length
-
         if entering:
             self.cr()
+            self.heading_start = len(self.buf)
         else:
+            # The underline must be as long as the rendered title, whatever
+            # inline nodes it contains (text, emphasis, links...).
+            title = self.buf[self.heading_start:]
+            heading_length = max(
+                [len(line.strip()) for line in title.splitlines()] or [0])
             self.cr()
-            self.out(banner)
+            self.out(heading_char * heading_length)
             self.cr()

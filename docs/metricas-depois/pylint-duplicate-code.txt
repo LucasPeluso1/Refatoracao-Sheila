@@ -1,21 +1,4 @@
-************* Module commonmark.render.html
-commonmark/render/html.py:1:0: R0801: Similar lines in 2 files
-==commonmark.common:[10:21]
-==commonmark.inlines:[9:22]
-if sys.version_info >= (3, 0):
-    if sys.version_info >= (3, 4):
-        import html
-        HTMLunescape = html.unescape
-    else:
-        from .entitytrans import _unescape
-        HTMLunescape = _unescape
-else:
-    from commonmark import entitytrans
-    HTMLunescape = entitytrans._unescape
 
-# Some regexps used in inline parser:
- (duplicate-code)
-
-------------------------------------------------------------------
-Your code has been rated at 9.99/10 (previous run: 8.36/10, +1.63)
+-------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 8.59/10, +1.41)
 
