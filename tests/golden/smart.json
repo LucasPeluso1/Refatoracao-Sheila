@@ -1,0 +1,22 @@
+{
+ "\"Hello,\" said the spider.": "<p>“Hello,” said the spider.</p>\n",
+ "'Shelob' is my name.": "<p>‘Shelob’ is my name.</p>\n",
+ "'A', 'B', and 'C' are letters.": "<p>‘A’, ‘B’, and ‘C’ are letters.</p>\n",
+ "'Oak,' 'elm,' and 'beech' are names of trees.": "<p>‘Oak,’ ‘elm,’ and ‘beech’ are names of trees.</p>\n",
+ "Were you alive in the 70's?": "<p>Were you alive in the 70’s?</p>\n",
+ "He said, \"I'm here.\"": "<p>He said, “I’m here.”</p>\n",
+ "\"nested 'quotes' here\"": "<p>“nested ‘quotes’ here”</p>\n",
+ "It's a 'test'.": "<p>It’s a ‘test’.</p>\n",
+ "\"unclosed quote": "<p>“unclosed quote</p>\n",
+ "rock 'n' roll": "<p>rock ‘n’ roll</p>\n",
+ "*\"emph\" quote*": "<p><em>“emph” quote</em></p>\n",
+ "\"*a*\" b \"c\"": "<p>“<em>a</em>” b “c”</p>\n",
+ "'''triple'''": "<p>‘’‘triple’’’</p>\n",
+ "\"a\" \"b\" \"c\"": "<p>“a” “b” “c”</p>\n",
+ "Here is some quoted '`code`' and a \"[quoted link](url)\".": "<p>Here is some quoted ‘<code>code</code>’ and a “<a href=\"url\">quoted link</a>”.</p>\n",
+ "en--dash em---dash ellipsis...": "<p>en–dash em—dash ellipsis…</p>\n",
+ "**a*b**c*": "<p><strong>a*b</strong>c*</p>\n",
+ "*a **b** c*": "<p><em>a <strong>b</strong> c</em></p>\n",
+ "***x***": "<p><em><strong>x</strong></em></p>\n",
+ "_a_b_ c_": "<p><em>a_b</em> c_</p>\n"
+}
