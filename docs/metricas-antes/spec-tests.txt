@@ -1,0 +1,55 @@
+
+[Tabs] ✓✓✓✓✓✓✓✓✓✓✓
+[Precedence] ✓
+[Thematic breaks] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[ATX headings] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Setext headings] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Indented code blocks] ✓✓✓✓✓✓✓✓✓✓✓✓
+[Fenced code blocks] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[HTML blocks] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Link reference definitions] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Paragraphs] ✓✓✓✓✓✓✓✓
+[Blank lines] ✓
+[Block quotes] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[List items] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Lists] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Inlines] ✓
+[Backslash escapes] ✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Entity and numeric character references] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Code spans] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Emphasis and strong emphasis] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Links] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Images] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Autolinks] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Raw HTML] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Hard line breaks] ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+[Soft line breaks] ✓✓
+[Textual content] ✓✓✓
+649 tests passed, 0 failed
+[Tabs]	100.0% Passed
+[Precedence]	100.0% Passed
+[Thematic breaks]	100.0% Passed
+[ATX headings]	100.0% Passed
+[Setext headings]	100.0% Passed
+[Indented code blocks]	100.0% Passed
+[Fenced code blocks]	100.0% Passed
+[HTML blocks]	100.0% Passed
+[Link reference definitions]	100.0% Passed
+[Paragraphs]	100.0% Passed
+[Blank lines]	100.0% Passed
+[Block quotes]	100.0% Passed
+[List items]	100.0% Passed
+[Lists]	100.0% Passed
+[Inlines]	100.0% Passed
+[Backslash escapes]	100.0% Passed
+[Entity and numeric character references]	100.0% Passed
+[Code spans]	100.0% Passed
+[Emphasis and strong emphasis]	100.0% Passed
+[Links]	100.0% Passed
+[Images]	100.0% Passed
+[Autolinks]	100.0% Passed
+[Raw HTML]	100.0% Passed
+[Hard line breaks]	100.0% Passed
+[Soft line breaks]	100.0% Passed
+[Textual content]	100.0% Passed
+runtime: 0.06364044299999705s

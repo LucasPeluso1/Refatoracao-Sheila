@@ -1,0 +1,180 @@
+commonmark/common.py
+    LOC: 113
+    LLOC: 81
+    SLOC: 91
+    Comments: 4
+    Single comments: 5
+    Multi: 0
+    Blank: 17
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 4%
+        (C + M % L): 4%
+commonmark/cmark.py
+    LOC: 53
+    LLOC: 33
+    SLOC: 45
+    Comments: 4
+    Single comments: 3
+    Multi: 0
+    Blank: 5
+    - Comment Stats
+        (C % L): 8%
+        (C % S): 9%
+        (C + M % L): 8%
+commonmark/dump.py
+    LOC: 108
+    LLOC: 78
+    SLOC: 87
+    Comments: 0
+    Single comments: 2
+    Multi: 4
+    Blank: 15
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 4%
+commonmark/main.py
+    LOC: 41
+    LLOC: 21
+    SLOC: 20
+    Comments: 9
+    Single comments: 9
+    Multi: 6
+    Blank: 6
+    - Comment Stats
+        (C % L): 22%
+        (C % S): 45%
+        (C + M % L): 37%
+commonmark/normalize_reference.py
+    LOC: 165
+    LLOC: 99
+    SLOC: 119
+    Comments: 16
+    Single comments: 15
+    Multi: 16
+    Blank: 15
+    - Comment Stats
+        (C % L): 10%
+        (C % S): 13%
+        (C + M % L): 19%
+commonmark/__init__.py
+    LOC: 8
+    LLOC: 6
+    SLOC: 6
+    Comments: 1
+    Single comments: 1
+    Multi: 0
+    Blank: 1
+    - Comment Stats
+        (C % L): 12%
+        (C % S): 17%
+        (C + M % L): 12%
+commonmark/entitytrans.py
+    LOC: 2353
+    LLOC: 44
+    SLOC: 2327
+    Comments: 44
+    Single comments: 3
+    Multi: 12
+    Blank: 11
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 2%
+        (C + M % L): 2%
+commonmark/inlines.py
+    LOC: 880
+    LLOC: 576
+    SLOC: 622
+    Comments: 77
+    Single comments: 82
+    Multi: 72
+    Blank: 104
+    - Comment Stats
+        (C % L): 9%
+        (C % S): 12%
+        (C + M % L): 17%
+commonmark/node.py
+    LOC: 179
+    LLOC: 142
+    SLOC: 146
+    Comments: 1
+    Single comments: 2
+    Multi: 0
+    Blank: 31
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 1%
+commonmark/blocks.py
+    LOC: 908
+    LLOC: 613
+    SLOC: 687
+    Comments: 59
+    Single comments: 57
+    Multi: 33
+    Blank: 131
+    - Comment Stats
+        (C % L): 6%
+        (C % S): 9%
+        (C + M % L): 10%
+commonmark/render/rst.py
+    LOC: 161
+    LLOC: 103
+    SLOC: 109
+    Comments: 4
+    Single comments: 2
+    Multi: 11
+    Blank: 39
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 4%
+        (C + M % L): 9%
+commonmark/render/__init__.py
+    LOC: 0
+    LLOC: 0
+    SLOC: 0
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+commonmark/render/renderer.py
+    LOC: 43
+    LLOC: 24
+    SLOC: 21
+    Comments: 0
+    Single comments: 0
+    Multi: 10
+    Blank: 12
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 23%
+commonmark/render/html.py
+    LOC: 228
+    LLOC: 170
+    SLOC: 179
+    Comments: 5
+    Single comments: 6
+    Multi: 0
+    Blank: 43
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 3%
+        (C + M % L): 2%
+** Total **
+    LOC: 5240
+    LLOC: 1990
+    SLOC: 4459
+    Comments: 224
+    Single comments: 187
+    Multi: 164
+    Blank: 430
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 5%
+        (C + M % L): 7%
