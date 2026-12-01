@@ -1,6 +1,8 @@
 from __future__ import absolute_import, unicode_literals
 
 import re
+from enum import IntEnum
+
 from commonmark import common
 from commonmark.common import unescape_string
 from commonmark.inlines import InlineParser
@@ -8,6 +10,22 @@ from commonmark.node import Node
 
 
 CODE_INDENT = 4
+
+
+class BlockContinue(IntEnum):
+    """Result of Block.continue_: can an open block continue on this line?"""
+    MATCHED = 0        # the line continues the block
+    NOT_MATCHED = 1    # the block does not continue; close it
+    LINE_CONSUMED = 2  # the line was fully consumed (closing code fence)
+
+
+class BlockStart(IntEnum):
+    """Result of a BlockStarts function: did the line open a new block?"""
+    NO_MATCH = 0   # nothing started here
+    CONTAINER = 1  # a container block started; keep looking for more
+    LEAF = 2       # a leaf block started; stop looking
+
+
 reHtmlBlockOpen = [
     re.compile(r'.'),  # dummy for 0
     re.compile(r'^<(?:script|pre|style)(?:\s|>|$)', re.IGNORECASE),
@@ -183,7 +201,7 @@ class Document(Block):
 
     @staticmethod
     def continue_(parser=None, container=None):
-        return 0
+        return BlockContinue.MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -199,7 +217,7 @@ class List(Block):
 
     @staticmethod
     def continue_(parser=None, container=None):
-        return 0
+        return BlockContinue.MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -237,8 +255,8 @@ class BlockQuote(Block):
             if is_space_or_tab(peek(ln, parser.offset)):
                 parser.advance_offset(1, True)
         else:
-            return 1
-        return 0
+            return BlockContinue.NOT_MATCHED
+        return BlockContinue.MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -257,7 +275,7 @@ class Item(Block):
         if parser.blank:
             if container.first_child is None:
                 # Blank line after empty list item
-                return 1
+                return BlockContinue.NOT_MATCHED
             else:
                 parser.advance_next_nonspace()
         elif parser.indent >= (container.list_data['marker_offset'] +
@@ -266,8 +284,8 @@ class Item(Block):
                 container.list_data['marker_offset'] +
                 container.list_data['padding'], True)
         else:
-            return 1
-        return 0
+            return BlockContinue.NOT_MATCHED
+        return BlockContinue.MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -284,7 +302,7 @@ class Heading(Block):
     @staticmethod
     def continue_(parser=None, container=None):
         # A heading can never container > 1 line, so fail to match:
-        return 1
+        return BlockContinue.NOT_MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -301,7 +319,7 @@ class ThematicBreak(Block):
     @staticmethod
     def continue_(parser=None, container=None):
         # A thematic break can never container > 1 line, so fail to match:
-        return 1
+        return BlockContinue.NOT_MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -327,7 +345,7 @@ class CodeBlock(Block):
             if match and len(match.group()) >= container.fence_length:
                 # closing fence - we're at end of line, so we can return
                 parser.finalize(container, parser.line_number)
-                return 2
+                return BlockContinue.LINE_CONSUMED
             else:
                 # skip optional spaces of fence offset
                 i = container.fence_offset
@@ -341,8 +359,8 @@ class CodeBlock(Block):
             elif parser.blank:
                 parser.advance_next_nonspace()
             else:
-                return 1
-        return 0
+                return BlockContinue.NOT_MATCHED
+        return BlockContinue.MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -372,9 +390,9 @@ class HtmlBlock(Block):
     def continue_(parser=None, container=None):
         if parser.blank and (container.html_block_type == 6 or
                              container.html_block_type == 7):
-            return 1
+            return BlockContinue.NOT_MATCHED
         else:
-            return 0
+            return BlockContinue.MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -392,7 +410,9 @@ class Paragraph(Block):
 
     @staticmethod
     def continue_(parser=None, container=None):
-        return 1 if parser.blank else 0
+        if parser.blank:
+            return BlockContinue.NOT_MATCHED
+        return BlockContinue.MATCHED
 
     @staticmethod
     def finalize(parser=None, block=None):
@@ -415,13 +435,7 @@ class Paragraph(Block):
 
 
 class BlockStarts(object):
-    """Block start functions.
-
-    Return values:
-    0 = no match
-    1 = matched container, keep going
-    2 = matched leaf, no more block starts
-    """
+    """Block start functions. Each one returns a BlockStart value."""
     METHODS = [
         'block_quote',
         'atx_heading',
@@ -444,9 +458,9 @@ class BlockStarts(object):
                 parser.advance_offset(1, True)
             parser.close_unmatched_blocks()
             parser.add_child('block_quote', parser.next_nonspace)
-            return 1
+            return BlockStart.CONTAINER
 
-        return 0
+        return BlockStart.NO_MATCH
 
     @staticmethod
     def atx_heading(parser, container=None):
@@ -468,9 +482,9 @@ class BlockStarts(object):
                         parser.current_line[parser.offset:]))
                 parser.advance_offset(
                     len(parser.current_line) - parser.offset, False)
-                return 2
+                return BlockStart.LEAF
 
-        return 0
+        return BlockStart.NO_MATCH
 
     @staticmethod
     def fenced_code_block(parser, container=None):
@@ -489,9 +503,9 @@ class BlockStarts(object):
                 container.fence_offset = parser.indent
                 parser.advance_next_nonspace()
                 parser.advance_offset(fence_length, False)
-                return 2
+                return BlockStart.LEAF
 
-        return 0
+        return BlockStart.NO_MATCH
 
     @staticmethod
     def html_block(parser, container=None):
@@ -507,8 +521,8 @@ class BlockStarts(object):
                     # spaces are part of the HTML block:
                     b = parser.add_child('html_block', parser.offset)
                     b.html_block_type = block_type
-                    return 2
-        return 0
+                    return BlockStart.LEAF
+        return BlockStart.NO_MATCH
 
     @staticmethod
     def setext_heading(parser, container=None):
@@ -534,11 +548,11 @@ class BlockStarts(object):
                     parser.tip = heading
                     parser.advance_offset(
                         len(parser.current_line) - parser.offset, False)
-                    return 2
+                    return BlockStart.LEAF
                 else:
-                    return 0
+                    return BlockStart.NO_MATCH
 
-        return 0
+        return BlockStart.NO_MATCH
 
     @staticmethod
     def thematic_break(parser, container=None):
@@ -548,8 +562,8 @@ class BlockStarts(object):
             parser.add_child('thematic_break', parser.next_nonspace)
             parser.advance_offset(
                 len(parser.current_line) - parser.offset, False)
-            return 2
-        return 0
+            return BlockStart.LEAF
+        return BlockStart.NO_MATCH
 
     @staticmethod
     def list_item(parser, container=None):
@@ -567,9 +581,9 @@ class BlockStarts(object):
                 # add the list item
                 container = parser.add_child('item', parser.next_nonspace)
                 container.list_data = data
-                return 1
+                return BlockStart.CONTAINER
 
-        return 0
+        return BlockStart.NO_MATCH
 
     @staticmethod
     def indented_code_block(parser, container=None):
@@ -580,13 +594,15 @@ class BlockStarts(object):
             parser.advance_offset(CODE_INDENT, True)
             parser.close_unmatched_blocks()
             parser.add_child('code_block', parser.offset)
-            return 2
+            return BlockStart.LEAF
 
-        return 0
+        return BlockStart.NO_MATCH
 
 
 class Parser(object):
-    def __init__(self, options={}):
+    def __init__(self, options=None):
+        if options is None:
+            options = {}
         self.doc = Node('document', [[1, 1], [0, 0]])
         self.block_starts = BlockStarts()
         self.tip = self.doc
@@ -714,139 +730,133 @@ class Parser(object):
         We parse markdown text by calling this on each line of input,
         then finalizing the document.
         """
-        all_matched = True
+        self._start_line(ln)
+        container = self._match_open_containers()
+        if container is not None:
+            container = self._open_new_blocks(container)
+            self._add_line_to_container(container)
+        self.last_line_length = len(self.current_line)
 
-        container = self.doc
+    def _start_line(self, ln):
+        """Reset the per-line state and store the line being parsed."""
         self.oldtip = self.tip
         self.offset = 0
         self.column = 0
         self.blank = False
         self.partially_consumed_tab = False
         self.line_number += 1
-
         # replace NUL characters for security
-        if re.search(r'\u0000', ln) is not None:
-            ln = re.sub(r'\0', '\uFFFD', ln)
+        self.current_line = ln.replace('\0', '\uFFFD')
 
-        self.current_line = ln
+    def _match_open_containers(self):
+        """Step 1: try to continue each open block, from the root down.
 
-        # For each containing block, try to parse the associated line start.
-        # Bail out on failure: container will point to the last matching block.
-        # Set all_matched to false if not all containers match.
-        while True:
-            last_child = container.last_child
-            if not (last_child and last_child.is_open):
-                break
-            container = last_child
-
+        Returns the last block that matched, or None when the line was
+        fully consumed (a closing code fence).
+        """
+        container = self.doc
+        while container.last_child and container.last_child.is_open:
+            container = container.last_child
             self.find_next_nonspace()
-
-            rv = self.blocks[container.t].continue_(self, container)
-            if rv == 0:
-                # we've matched, keep going
-                pass
-            elif rv == 1:
-                # we've failed to match a block
-                all_matched = False
-            elif rv == 2:
-                # we've hit end of line for fenced code close and can return
-                self.last_line_length = len(ln)
-                return
-            else:
-                raise ValueError(
-                        'continue_ returned illegal value, must be 0, 1, or 2')
-
-            if not all_matched:
-                # back up to last matching block
+            result = self.blocks[container.t].continue_(self, container)
+            if result == BlockContinue.LINE_CONSUMED:
+                return None
+            if result == BlockContinue.NOT_MATCHED:
                 container = container.parent
                 break
+            if result != BlockContinue.MATCHED:
+                raise ValueError(
+                    'continue_ returned illegal value, must be 0, 1, or 2')
 
         self.all_closed = (container == self.oldtip)
         self.last_matched_container = container
+        return container
 
+    def _open_new_blocks(self, container):
+        """Step 2: open new blocks (block quotes, lists, headings...).
+
+        Unless the last matched container is a code block, try the block
+        starts and add children to it. Returns the new innermost container.
+        """
         matched_leaf = container.t != 'paragraph' and \
             self.blocks[container.t].accepts_lines
-        starts = self.block_starts
-        starts_len = len(starts.METHODS)
-        # Unless last matched container is a code block, try new container
-        # starts, adding children to the last matched container:
         while not matched_leaf:
             self.find_next_nonspace()
 
             # this is a little performance optimization:
-            if not self.indented and \
-               not re.search(reMaybeSpecial, ln[self.next_nonspace:]):
+            if not self.indented and not re.search(
+                    reMaybeSpecial, self.current_line[self.next_nonspace:]):
                 self.advance_next_nonspace()
                 break
 
-            i = 0
-            while i < starts_len:
-                res = getattr(starts, starts.METHODS[i])(self, container)
-                if res == 1:
-                    container = self.tip
-                    break
-                elif res == 2:
-                    container = self.tip
-                    matched_leaf = True
-                    break
-                else:
-                    i += 1
-
-            if i == starts_len:
-                # nothing matched
+            result = self._try_block_starts(container)
+            if result == BlockStart.NO_MATCH:
                 self.advance_next_nonspace()
                 break
+            container = self.tip
+            matched_leaf = (result == BlockStart.LEAF)
+        return container
 
-        # What remains at the offset is a text line. Add the text to the
-        # appropriate container.
+    def _try_block_starts(self, container):
+        """Try each block start in order; return the first that matches."""
+        for method_name in self.block_starts.METHODS:
+            start = getattr(self.block_starts, method_name)
+            result = start(self, container)
+            if result != BlockStart.NO_MATCH:
+                return result
+        return BlockStart.NO_MATCH
+
+    def _add_line_to_container(self, container):
+        """Step 3: add the rest of the line to the right block."""
         if not self.all_closed and not self.blank and \
            self.tip.t == 'paragraph':
             # lazy paragraph continuation
             self.add_line()
-        else:
-            # not a lazy continuation
-            # finalize any blocks not matched
-            self.close_unmatched_blocks()
-            if self.blank and container.last_child:
-                container.last_child.last_line_blank = True
+            return
 
-            t = container.t
+        # finalize any blocks not matched
+        self.close_unmatched_blocks()
+        if self.blank and container.last_child:
+            container.last_child.last_line_blank = True
 
-            # Block quote lines are never blank as they start with >
-            # and we don't count blanks in fenced code for purposes of
-            # tight/loose lists or breaking out of lists.  We also
-            # don't set last_line_blank on an empty list item, or if we
-            # just closed a fenced block.
-            last_line_blank = self.blank and \
-                not (t == 'block_quote' or
-                     (t == 'code_block' and container.is_fenced) or
-                     (t == 'item' and
-                      not container.first_child and
-                      container.sourcepos[0][0] == self.line_number))
+        last_line_blank = self.blank and \
+            not self._ignores_blank_line(container)
+        # propagate last_line_blank up through parents:
+        node = container
+        while node:
+            node.last_line_blank = last_line_blank
+            node = node.parent
 
-            # propagate last_line_blank up through parents:
-            cont = container
-            while cont:
-                cont.last_line_blank = last_line_blank
-                cont = cont.parent
+        if self.blocks[container.t].accepts_lines:
+            self.add_line()
+            if self._closes_html_block(container):
+                self.finalize(container, self.line_number)
+        elif self.offset < len(self.current_line) and not self.blank:
+            # create a paragraph container for one line
+            self.add_child('paragraph', self.offset)
+            self.advance_next_nonspace()
+            self.add_line()
 
-            if self.blocks[t].accepts_lines:
-                self.add_line()
-                # if HtmlBlock, check for end condition
-                if t == 'html_block' and \
-                   container.html_block_type >= 1 and \
-                   container.html_block_type <= 5 and \
-                   re.search(
-                       reHtmlBlockClose[container.html_block_type],
-                       self.current_line[self.offset:]):
-                    self.finalize(container, self.line_number)
-            elif self.offset < len(ln) and not self.blank:
-                # create a paragraph container for one line
-                container = self.add_child('paragraph', self.offset)
-                self.advance_next_nonspace()
-                self.add_line()
+    def _ignores_blank_line(self, container):
+        """Blank lines do not count for tight/loose lists in these cases.
 
-        self.last_line_length = len(ln)
+        Block quote lines are never blank (they start with >), blanks in
+        fenced code do not count, and neither does the blank line right
+        after an empty list item.
+        """
+        t = container.t
+        return (t == 'block_quote' or
+                (t == 'code_block' and container.is_fenced) or
+                (t == 'item' and
+                 not container.first_child and
+                 container.sourcepos[0][0] == self.line_number))
+
+    def _closes_html_block(self, container):
+        """True if this line ends an HTML block of types 1 to 5."""
+        return (container.t == 'html_block' and
+                1 <= container.html_block_type <= 5 and
+                re.search(reHtmlBlockClose[container.html_block_type],
+                          self.current_line[self.offset:]) is not None)
 
     def finalize(self, block, line_number):
         """ Finalize a block.  Close it and do any necessary postprocessing,
