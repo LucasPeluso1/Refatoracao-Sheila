@@ -2,52 +2,39 @@ import json
 from commonmark.node import is_container
 
 
+# Node attributes exported to JSON, when they have a value.
+JSON_FIELDS = ('literal', 'string_content', 'title', 'info', 'destination',
+               'list_data')
+
+
 def prepare(obj, topnode=False):
-    """Walk the complete AST, only returning needed data.
+    """Return the AST as a list with one nested dict per node.
 
-    This removes circular references and allows us to output
-    JSON.
+    This removes circular references (parent, prv, nxt) and allows us to
+    output JSON. Containers get a 'children' list, in document order.
+    topnode is unused and kept only for backwards compatibility.
     """
-    a = []
-    for subnode, entered in obj.walker():
-        rep = {
-            'type': subnode.t,
-        }
-        if subnode.literal:
-            rep['literal'] = subnode.literal
+    return [_node_to_dict(obj)]
 
-        if subnode.string_content:
-            rep['string_content'] = subnode.string_content
 
-        if subnode.title:
-            rep['title'] = subnode.title
-
-        if subnode.info:
-            rep['info'] = subnode.info
-
-        if subnode.destination:
-            rep['destination'] = subnode.destination
-
-        if subnode.list_data:
-            rep['list_data'] = subnode.list_data
-
-        if is_container(subnode):
-            rep['children'] = []
-
-        if entered and len(a) > 0:
-            if a[-1]['children']:
-                a[-1]['children'].append(rep)
-            else:
-                a[-1]['children'] = [rep]
-        else:
-            a.append(rep)
-    return a
+def _node_to_dict(node):
+    rep = {'type': node.t}
+    for field in JSON_FIELDS:
+        value = getattr(node, field)
+        if value:
+            rep[field] = value
+    if is_container(node):
+        rep['children'] = []
+        child = node.first_child
+        while child is not None:
+            rep['children'].append(_node_to_dict(child))
+            child = child.nxt
+    return rep
 
 
 def dumpJSON(obj):
-    """Output AST in JSON form, this is destructive of block."""
-    prepared = prepare(obj)
-    return json.dumps(prepared, indent=4, sort_keys=True)
+    """Output the AST in JSON form (the AST itself is not modified)."""
+    return json.dumps(prepare(obj), indent=4, sort_keys=True)
 
 
 def dumpAST(obj, ind=0, topnode=False):

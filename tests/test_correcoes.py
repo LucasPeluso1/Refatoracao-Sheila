@@ -64,3 +64,31 @@ def test_d4_modo_safe_mantem_link_seguro_com_data_no_meio():
     ast = commonmark.Parser().parse('[x](http://ex.com/?q=data:x)\n')
     html = commonmark.HtmlRenderer({'safe': True}).render(ast)
     assert 'href="http://ex.com/?q=data:x"' in html
+
+
+# --- D5: dumpJSON achatava a árvore e repetia o documento ------------------
+
+def arvore_json(markdown):
+    import json
+    return json.loads(commonmark.commonmark(markdown, 'json'))
+
+
+def test_d5_json_tem_uma_unica_raiz():
+    arvore = arvore_json('> *a*\n')
+    assert [no['type'] for no in arvore] == ['document']
+
+
+def test_d5_json_preserva_o_aninhamento():
+    documento = arvore_json('> *a*\n')[0]
+    citacao = documento['children'][0]
+    paragrafo = citacao['children'][0]
+    enfase = paragrafo['children'][0]
+    assert (citacao['type'], paragrafo['type'], enfase['type']) == \
+        ('block_quote', 'paragraph', 'emph')
+    assert enfase['children'] == [{'type': 'text', 'literal': 'a'}]
+
+
+def test_d5_json_irmaos_ficam_no_mesmo_nivel():
+    documento = arvore_json('# t\n\ntexto\n')[0]
+    assert [no['type'] for no in documento['children']] == \
+        ['heading', 'paragraph']
