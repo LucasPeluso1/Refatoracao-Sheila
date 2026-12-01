@@ -118,12 +118,29 @@ class InlineParser(object):
     parsed) and a position in that subject.
     """
 
-    def __init__(self, options={}):
+    def __init__(self, options=None):
         self.subject = ''
         self.brackets = None
+        self.delimiters = None
         self.pos = 0
         self.refmap = {}
-        self.options = options
+        self.options = options if options is not None else {}
+        # Which parser handles each special character; any other
+        # character starts a run of plain text (parseString).
+        self.inline_parsers = {
+            '\n': self.parseNewline,
+            '\\': self.parseBackslash,
+            '`': self.parseBackticks,
+            '*': self.parseEmphasisDelim,
+            '_': self.parseEmphasisDelim,
+            "'": self.parseSmartQuote,
+            '"': self.parseSmartQuote,
+            '[': self.parseOpenBracket,
+            '!': self.parseBang,
+            ']': self.parseCloseBracket,
+            '<': self.parseAutolinkOrHtmlTag,
+            '&': self.parseEntity,
+        }
 
     def match(self, regexString):
         """
@@ -823,6 +840,20 @@ class InlineParser(object):
             }
         return (self.pos - startpos)
 
+    def parseEmphasisDelim(self, block):
+        """Parse a run of * or _ (emphasis delimiters)."""
+        return self.handleDelim(self.peek(), block)
+
+    def parseSmartQuote(self, block):
+        """Parse ' or " as a smart quote, only if the smart option is on."""
+        if not self.options.get('smart'):
+            return False
+        return self.handleDelim(self.peek(), block)
+
+    def parseAutolinkOrHtmlTag(self, block):
+        """Parse < as the start of an autolink or of a raw HTML tag."""
+        return self.parseAutolink(block) or self.parseHtmlTag(block)
+
     def parseInline(self, block):
         """
         Parse the next inline element in subject, advancing subject
@@ -831,37 +862,13 @@ class InlineParser(object):
         On success, add the result to block's children and return True.
         On failure, return False.
         """
-        res = False
         c = self.peek()
         if c is None:
             return False
-        if c == '\n':
-            res = self.parseNewline(block)
-        elif c == '\\':
-            res = self.parseBackslash(block)
-        elif c == '`':
-            res = self.parseBackticks(block)
-        elif c == '*' or c == '_':
-            res = self.handleDelim(c, block)
-        elif c == "'" or c == '"':
-            res = self.options.get('smart') and self.handleDelim(c, block)
-        elif c == '[':
-            res = self.parseOpenBracket(block)
-        elif c == '!':
-            res = self.parseBang(block)
-        elif c == ']':
-            res = self.parseCloseBracket(block)
-        elif c == '<':
-            res = self.parseAutolink(block) or self.parseHtmlTag(block)
-        elif c == '&':
-            res = self.parseEntity(block)
-        else:
-            res = self.parseString(block)
-
-        if not res:
+        parse = self.inline_parsers.get(c, self.parseString)
+        if not parse(block):
             self.pos += 1
             block.append_child(text(c))
-
         return True
 
     def parseInlines(self, block):
