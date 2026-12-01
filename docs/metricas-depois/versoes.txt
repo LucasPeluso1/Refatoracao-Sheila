@@ -1,0 +1,9 @@
+== versões das ferramentas ==
+Python 3.13.18
+6.0.1
+1.26.1
+pylint 4.1.5
+Coverage.py, version 7.18.0 with C extension
+7.5.0 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.1.0, radon: 6.0.1)
+CPython 3.13.18 on Linux
+commit analisado: 23a4cdbc3d09f1a88f0f00d6a21a89321692194d (Mon Nov 30 22:51:35 2026 -0300)

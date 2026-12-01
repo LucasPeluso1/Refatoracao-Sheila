@@ -1,0 +1,18 @@
+Clone found (python):
+ - commonmark/common.py [11:1 - 22:7] (11 lines, 90 tokens)
+   commonmark/inlines.py [10:1 - 21:38]
+
+Clone found (python):
+ - commonmark/blocks.py [285:2 - 299:8] (14 lines, 74 tokens)
+   commonmark/blocks.py [256:2 - 270:5]
+
+┌────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐
+│ Format │ Files analyzed │ Total lines │ Total tokens │ Clones found │ Duplicated lines │ Duplicated tokens │
+├────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ python │ 12             │ 2894        │ 22891        │ 2            │ 25 (0.86%)       │ 164 (0.72%)       │
+├────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ Total: │ 12             │ 2894        │ 22891        │ 2            │ 25 (0.86%)       │ 164 (0.72%)       │
+└────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
+Found 2 clones.
+JSON report saved to docs/metricas-depois/jscpd/jscpd-report.json
+Detection time:: 248.099ms

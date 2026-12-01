@@ -1,0 +1,253 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-01T02:00:04.260Z",
+    "formats": {
+      "python": {
+        "sources": {
+          "commonmark/render/rst.py": {
+            "lines": 160,
+            "tokens": 1096,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/render/renderer.py": {
+            "lines": 42,
+            "tokens": 237,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/render/html.py": {
+            "lines": 229,
+            "tokens": 2067,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/normalize_reference.py": {
+            "lines": 164,
+            "tokens": 1337,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/node.py": {
+            "lines": 178,
+            "tokens": 1371,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/main.py": {
+            "lines": 40,
+            "tokens": 241,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/inlines.py": {
+            "lines": 886,
+            "tokens": 6557,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 11,
+            "duplicatedTokens": 90,
+            "percentage": 1.24,
+            "percentageTokens": 1.37,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/dump.py": {
+            "lines": 107,
+            "tokens": 1129,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/common.py": {
+            "lines": 112,
+            "tokens": 1011,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 11,
+            "duplicatedTokens": 90,
+            "percentage": 9.82,
+            "percentageTokens": 8.9,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/cmark.py": {
+            "lines": 52,
+            "tokens": 398,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/blocks.py": {
+            "lines": 917,
+            "tokens": 7378,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 28,
+            "duplicatedTokens": 148,
+            "percentage": 3.05,
+            "percentageTokens": 2.01,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "commonmark/__init__.py": {
+            "lines": 7,
+            "tokens": 69,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 2894,
+          "tokens": 22891,
+          "sources": 12,
+          "clones": 2,
+          "duplicatedLines": 25,
+          "duplicatedTokens": 164,
+          "percentage": 0.86,
+          "percentageTokens": 0.72,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 2894,
+      "tokens": 22891,
+      "sources": 12,
+      "clones": 2,
+      "duplicatedLines": 25,
+      "duplicatedTokens": 164,
+      "percentage": 0.86,
+      "percentageTokens": 0.72,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "python",
+      "lines": 12,
+      "fragment": "if sys.version_info >= (3, 0):\n    if sys.version_info >= (3, 4):\n        import html\n        HTMLunescape = html.unescape\n    else:\n        from .entitytrans import _unescape\n        HTMLunescape = _unescape\nelse:\n    from commonmark import entitytrans\n    HTMLunescape = entitytrans._unescape\n\nENTITY",
+      "tokens": 0,
+      "firstFile": {
+        "name": "commonmark/common.py",
+        "start": 11,
+        "end": 22,
+        "startLoc": {
+          "line": 11,
+          "column": 1,
+          "position": 50
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 7,
+          "position": 140
+        }
+      },
+      "secondFile": {
+        "name": "commonmark/inlines.py",
+        "start": 10,
+        "end": 21,
+        "startLoc": {
+          "line": 10,
+          "column": 1,
+          "position": 65
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 38,
+          "position": 155
+        }
+      }
+    },
+    {
+      "format": "python",
+      "lines": 15,
+      "fragment": ", True)\n        else:\n            return BlockContinue.NOT_MATCHED\n        return BlockContinue.MATCHED\n\n    @staticmethod\n    def finalize(parser=None, block=None):\n        return\n\n    @staticmethod\n    def can_contain(t):\n        return t != 'item'\n\n\nclass Heading",
+      "tokens": 0,
+      "firstFile": {
+        "name": "commonmark/blocks.py",
+        "start": 285,
+        "end": 299,
+        "startLoc": {
+          "line": 285,
+          "column": 2,
+          "position": 2158
+        },
+        "endLoc": {
+          "line": 299,
+          "column": 8,
+          "position": 2232
+        }
+      },
+      "secondFile": {
+        "name": "commonmark/blocks.py",
+        "start": 256,
+        "end": 270,
+        "startLoc": {
+          "line": 256,
+          "column": 2,
+          "position": 1957
+        },
+        "endLoc": {
+          "line": 270,
+          "column": 5,
+          "position": 2031
+        }
+      }
+    }
+  ]
+}

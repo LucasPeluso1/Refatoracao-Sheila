@@ -1,0 +1,13 @@
+commonmark/dump.py:8: warning: prepare has 28 NLOC, 12 CCN, 183 token, 2 PARAM, 40 length, 0 ND
+commonmark/dump.py:56: warning: dumpAST has 52 NLOC, 26 CCN, 479 token, 3 PARAM, 53 length, 0 ND
+commonmark/normalize_reference.py:32: warning: _parse_table has 28 NLOC, 11 CCN, 218 token, 1 PARAM, 29 length, 0 ND
+commonmark/normalize_reference.py:126: warning: _get_smp_regex has 24 NLOC, 12 CCN, 215 token, 0 PARAM, 24 length, 0 ND
+commonmark/entitytrans.py:2308: warning: _replace_charref has 25 NLOC, 11 CCN, 176 token, 1 PARAM, 28 length, 0 ND
+commonmark/inlines.py:265: warning: scanDelims has 48 NLOC, 23 CCN, 243 token, 2 PARAM, 62 length, 0 ND
+commonmark/inlines.py:376: warning: processEmphasis has 84 NLOC, 33 CCN, 539 token, 2 PARAM, 118 length, 0 ND
+commonmark/inlines.py:507: warning: parseLinkDestination has 35 NLOC, 14 CCN, 204 token, 1 PARAM, 41 length, 0 ND
+commonmark/inlines.py:598: warning: parseCloseBracket has 68 NLOC, 22 CCN, 432 token, 2 PARAM, 109 length, 0 ND
+commonmark/inlines.py:773: warning: parseReference has 48 NLOC, 12 CCN, 245 token, 3 PARAM, 69 length, 0 ND
+commonmark/blocks.py:103: warning: parse_list_marker has 58 NLOC, 18 CCN, 411 token, 2 PARAM, 67 length, 0 ND
+commonmark/blocks.py:337: warning: continue_ has 24 NLOC, 11 CCN, 171 token, 2 PARAM, 27 length, 0 ND
+commonmark/blocks.py:809: warning: _add_line_to_container has 22 NLOC, 12 CCN, 157 token, 2 PARAM, 30 length, 0 ND
