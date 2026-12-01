@@ -735,6 +735,8 @@ class InlineParser:
             title = self.parseLinkTitle()
         self.spnl()
         if self.peek() != ')':
+            # not an inline link after all: rewind, as commonmark.js does
+            self.pos = savepos
             return None
         self.pos += 1
         return dest, title
