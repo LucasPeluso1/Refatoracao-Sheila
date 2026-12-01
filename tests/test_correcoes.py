@@ -42,6 +42,32 @@ def test_d11_link_inline_completo_continua_funcionando():
         '<p><a href="/u" title="t">a</a></p>\n'
 
 
+# --- D10: título no RST (sublinhado e títulos sem texto inicial) ----------
+
+def rst(markdown):
+    return commonmark.commonmark(markdown, 'rst')
+
+
+def test_d10_sublinhado_cobre_o_titulo_inteiro():
+    assert rst('# foo *bar*\n') == '\nfoo *bar*\n#########\n'
+
+
+def test_d10_titulo_que_comeca_com_enfase():
+    assert rst('# *foo*\n') == '\n*foo*\n#####\n'
+
+
+def test_d10_titulo_vazio_nao_quebra():
+    assert rst('#\n') == '\n\n\n'
+
+
+def test_d10_titulo_que_comeca_com_link():
+    assert rst('# [Foo]\n\n[foo]: /u\n') == '\n`Foo </u>`_\n###########\n'
+
+
+def test_d10_titulo_simples_nao_muda():
+    assert rst('# simples\n') == '\nsimples\n#######\n'
+
+
 # --- D4: regex de protocolo perigoso só ancorava a 1ª alternativa ---------
 
 @pytest.mark.parametrize('url', [
