@@ -46,3 +46,19 @@ def test_d9_cli_respeita_o_arquivo_de_saida_com_ast(tmp_path):
     destino = tmp_path / 'saida.txt'
     assert cmark('-a', '-o', str(destino)) == ''
     assert '[document]' in destino.read_text(encoding='utf-8')
+
+
+def test_d12_cli_usa_utf8_mesmo_com_console_em_outra_codificacao(tmp_path):
+    """No Windows o console usa cp1252: a CLI deve ler e escrever UTF-8."""
+    import os
+    destino = tmp_path / 'saida.html'
+    ambiente = dict(os.environ, PYTHONIOENCODING='cp1252')
+    saida = subprocess.run(
+        [sys.executable, '-m', 'commonmark.cmark'],
+        input=EXEMPLO.encode('utf-8'), capture_output=True, cwd=RAIZ,
+        env=ambiente, check=True).stdout
+    assert saida.decode('utf-8').startswith('<h1>Título</h1>')
+    subprocess.run(
+        [sys.executable, '-m', 'commonmark.cmark', '-o', str(destino)],
+        input=EXEMPLO.encode('utf-8'), cwd=RAIZ, env=ambiente, check=True)
+    assert destino.read_text(encoding='utf-8').startswith('<h1>Título</h1>')
