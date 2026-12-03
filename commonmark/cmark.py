@@ -23,6 +23,11 @@ def main():
     parser.add_argument('-a', action="store_true", help="Print formatted AST")
     parser.add_argument('-aj', action="store_true", help="Output JSON AST")
     args = parser.parse_args()
+    # Markdown files are UTF-8: don't depend on the console/locale encoding
+    # (cp1252 on Windows) when reading STDIN or writing STDOUT.
+    for stream in (args.infile, args.o):
+        if stream in (sys.stdin, sys.stdout):
+            stream.reconfigure(encoding='utf-8')
 
     if args.a:
         output_format = 'ast'

@@ -21,7 +21,7 @@ O trabalho foi feito em duas rodadas. A primeira (seções 1 a 5) atacou as duas
 | Duplicação (jscpd) | 0,38% | 0,38% | **0%** |
 | Nota do pylint | 8,36 | 8,42 | **8,64** |
 | Cobertura (linhas + ramos) | 76% (spec) | 76% (spec) | **95%** (suíte completa) |
-| Defeitos corrigidos | — | D1, D3 | **D1 a D11** |
+| Defeitos corrigidos | — | D1, D3 | **D1 a D12** |
 
 ---
 
@@ -388,6 +388,7 @@ Antes de remover a tabela de *case folding*, foi verificado que `str.casefold()`
 | D9 | CLI ignorava `-o` com `-a` | CLI usa `commonmark()` para todos os formatos |
 | **D10** (novo) | RST: sublinhado do título media só o 1º nó (RST inválido) e quebrava com título vazio ou começando por link/ênfase | Mede o texto renderizado do título |
 | **D11** (novo) | Link inline que não fecha (`[a](/u [b]`) não voltava a posição: o texto `(/u ` era engolido e `a` virava link para o destino de `[b]` | Volta a posição, como o commonmark.js |
+| **D12** (novo) | A CLI lia a entrada e escrevia a saída padrão na codificação do console. No Windows (cp1252), `Título` virava `TÃ­tulo`. Encontrado ao rodar os testes no Windows, ambiente que o CI não cobria | Entrada e saída padrão reconfiguradas para UTF-8; job de Windows adicionado ao CI |
 
 **Antes vs. depois do D11:**
 
@@ -402,7 +403,7 @@ Depois:   <p>[a](/u <a href="/bdest">b</a></p>
 
 ## 11. Integração contínua
 
-`.github/workflows/testes.yml` executa flake8, os 2.740 testes do pytest e o runner legado da spec nas versões 3.10 a 3.13 do Python, a cada push e pull request.
+`.github/workflows/testes.yml` executa flake8, os testes do pytest e o runner legado da spec nas versões 3.10 a 3.14 do Python no Linux, e na 3.14 no Windows, a cada push e pull request. O job de Windows foi acrescentado depois que o defeito D12 apareceu só nesse sistema.
 
 ## 12. O que ainda pode melhorar
 
